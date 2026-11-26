@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { motion, type Variants } from "framer-motion";
 import {
   FiArrowRight,
@@ -11,15 +11,30 @@ import {
   FiGlobe,
 } from "react-icons/fi";
 
-const TIMEZONES = [
-  "America/Guayaquil",
-  "America/Chicago",
-  "America/New_York",
+const FALLBACK_TIMEZONE = "America/Los_Angeles";
+
+const TIMEZONES: readonly string[] = [
   "America/Los_Angeles",
   "America/Denver",
+  "America/Chicago",
+  "America/New_York",
   "Europe/London",
   "UTC",
-] as const;
+];
+
+// The visitor's own time zone, read from the browser. Pacific if it can't be read.
+function detectTimeZone(): string {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (!tz) return FALLBACK_TIMEZONE;
+    new Intl.DateTimeFormat("en-US", { timeZone: tz });
+    return tz;
+  } catch {
+    return FALLBACK_TIMEZONE;
+  }
+}
+
+const subscribeToNothing = () => () => {};
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -145,7 +160,20 @@ export default function BookCallPanel() {
     const [first] = buildSlotsForDay();
     return first ? { hour: first.hour, minute: first.minute } : null;
   });
-  const [timeZone, setTimeZone] = useState<string>("America/Guayaquil");
+  const browserTimeZone = useSyncExternalStore(
+    subscribeToNothing,
+    detectTimeZone,
+    () => FALLBACK_TIMEZONE,
+  );
+  const [pickedTimeZone, setTimeZone] = useState<string | null>(null);
+  const timeZone = pickedTimeZone ?? browserTimeZone;
+  const timeZoneOptions = useMemo(
+    () =>
+      TIMEZONES.includes(browserTimeZone)
+        ? TIMEZONES
+        : [browserTimeZone, ...TIMEZONES],
+    [browserTimeZone],
+  );
   const [hourFormat, setHourFormat] = useState<"12h" | "24h">("12h");
 
   const [contactForm, setContactForm] = useState({
@@ -538,7 +566,7 @@ export default function BookCallPanel() {
                 className="w-full cursor-pointer appearance-none rounded-none border border-border/35 bg-background/80 py-2.5 pl-9 pr-8 font-satoshi text-sm text-foreground outline-none transition-colors hover:border-border/60 hover:bg-foreground/10 focus:border-accent"
                 aria-label="Select time zone"
               >
-                {TIMEZONES.map((tz) => (
+                {timeZoneOptions.map((tz) => (
                   <option key={tz} value={tz} className="bg-elevated text-foreground">
                     {formatTimeZoneLabel(tz)}
                   </option>

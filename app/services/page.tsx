@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SHARE_IMAGE } from "../lib/site";
 import Header from "../components/header/Header";
 import Line from "../components/ui/Line";
 import Footer from "../components/footer/Footer";
@@ -7,10 +8,14 @@ import ServicesDetailsSection from "../components/servicespage/ServicesDetailsSe
 import HowWeWorkSection from "../components/servicespage/HowWeWorkSection";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services" },
   title: "Services",
   description:
     "Explore our service offerings across Space, Story, and System, from brand identity and content strategy to operational workflows, CRM, and automation.",
   openGraph: {
+    type: "website",
+    siteName: "Clark Creative Group",
+    images: [SHARE_IMAGE],
     title: "Services | Clark Creative Group",
     description:
       "Brand design, business systems, and strategy treated as one high-performance engine for founders.",

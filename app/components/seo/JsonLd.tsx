@@ -1,4 +1,6 @@
-const BASE_URL = "https://clarkcreativegroup.com";
+import { SITE_URL, CONTACT_EMAIL } from "../../lib/site";
+
+const BASE_URL = SITE_URL;
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -6,7 +8,7 @@ const organizationSchema = {
   name: "Clark Creative Group",
   url: BASE_URL,
   logo: `${BASE_URL}/logo.png`,
-  email: "contact@clarkcreativegroup.com",
+  email: CONTACT_EMAIL,
   description:
     "A creative advisory for founders. We design brands, build business systems, and connect the whole picture, Space, Story, System.",
   sameAs: [

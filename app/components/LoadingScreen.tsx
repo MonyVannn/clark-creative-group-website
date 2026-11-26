@@ -163,9 +163,9 @@ export default function LoadingScreen({
 
             {/* Content */}
             <div className="pl-6 md:pl-12 pb-12 z-10 pointer-events-none flex flex-col justify-end">
-              <h1 className="font-clash-display text-4xl md:text-6xl lg:text-7xl xl:text-[8rem] 2xl:text-[12rem] font-bold text-foreground tracking-tight m-0 leading-none">
+              <p className="font-clash-display text-4xl md:text-6xl lg:text-7xl xl:text-[8rem] 2xl:text-[12rem] font-bold text-foreground tracking-tight m-0 leading-none">
                 CLARK CREATIVE
-              </h1>
+              </p>
               <div className="font-satoshi text-6xl md:text-8xl lg:text-[10rem] xl:text-[14rem] font-bold text-accent m-0 leading-none mt-2 md:mt-4">
                 {currentPercentage}%
               </div>

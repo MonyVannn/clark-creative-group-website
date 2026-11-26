@@ -12,7 +12,13 @@ const navLinks = [
   { href: "/contact", label: "CONTACT" },
 ];
 
-const socialPlatforms = ["LinkedIn", "Instagram"];
+// Only profiles that exist. Add Instagram here once Clark Creative Group has one.
+const socialLinks = [
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/clarkcreative-group/",
+  },
+];
 
 export default function Footer() {
   const { navigateTo } = usePageTransition();
@@ -131,13 +137,15 @@ export default function Footer() {
                   CONNECT
                 </h3>
                 <ul className="mt-2 space-y-1">
-                  {socialPlatforms.map((platform) => (
-                    <li key={platform}>
+                  {socialLinks.map(({ label, href }) => (
+                    <li key={label}>
                       <a
-                        href="#"
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="font-satoshi text-sm text-muted-foreground transition-colors hover:text-foreground"
                       >
-                        {platform}
+                        {label}
                       </a>
                     </li>
                   ))}
@@ -295,7 +303,7 @@ export default function Footer() {
             Creators of Visionary Lives and Businesses
           </p>
           <p className="shrink-0 font-satoshi text-[10px] text-muted-foreground">
-            © 2025 Clark Creative Group
+            © {new Date().getFullYear()} Clark Creative Group
           </p>
         </div>
       </div>

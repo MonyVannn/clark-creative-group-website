@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SHARE_IMAGE } from "../lib/site";
 import Header from "../components/header/Header";
 import Line from "../components/ui/Line";
 import Footer from "../components/footer/Footer";
@@ -6,10 +7,14 @@ import ContactHeroSection from "../components/contactpage/ContactHeroSection";
 import ContactFormsSection from "../components/contactpage/ContactFormsSection";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact",
   description:
     "Start with a thirty-minute conversation. Share your vision and discover where Space, Story, or System creates the most momentum for your business.",
   openGraph: {
+    type: "website",
+    siteName: "Clark Creative Group",
+    images: [SHARE_IMAGE],
     title: "Contact Clark Creative Group",
     description:
       "Let's start with a conversation. Thirty minutes about your vision, your business, and where to create momentum.",

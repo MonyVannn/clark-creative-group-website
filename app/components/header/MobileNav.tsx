@@ -120,9 +120,9 @@ const Logo = () => {
       href="#"
       className="grid h-20 w-20 place-content-center rounded-br-xl rounded-tl-xl bg-foreground transition-colors hover:bg-violet-50"
     >
-      <h1 className="font-clash-display text-5xl font-black text-accent-foreground">
+      <span className="font-clash-display text-5xl font-black text-accent-foreground">
         C
-      </h1>
+      </span>
     </motion.a>
   );
 };

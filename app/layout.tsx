@@ -6,6 +6,7 @@ import TransitionProvider from "./components/transitions/TransitionProvider";
 import LoadingScreen from "./components/LoadingScreen";
 import { PreloaderProvider } from "./components/PreloaderContext";
 import JsonLd from "./components/seo/JsonLd";
+import { SITE_URL } from "./lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -29,7 +30,7 @@ const satoshi = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://clarkcreativegroup.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Clark Creative Group",
     template: "%s | Clark Creative Group",

@@ -3,7 +3,15 @@ import { Resend } from "resend";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-const VALID_TZ = new Set(Intl.supportedValuesOf("timeZone"));
+function isValidTimeZone(tz: string) {
+  if (tz.length > 64) return false;
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone: tz });
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 export async function POST(request: Request) {
   const from = process.env.RESEND_FROM;
@@ -51,7 +59,7 @@ export async function POST(request: Request) {
     errors.push("A valid hour is required.");
   if (typeof minute !== "number" || (minute !== 0 && minute !== 30))
     errors.push("A valid minute is required.");
-  if (typeof timeZone !== "string" || !VALID_TZ.has(timeZone))
+  if (typeof timeZone !== "string" || !isValidTimeZone(timeZone))
     errors.push("A valid time zone is required.");
 
   if (typeof notes === "string" && notes.length > 2000)

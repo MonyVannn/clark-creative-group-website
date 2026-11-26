@@ -141,7 +141,7 @@ export default function CoreOverview() {
                 <p
                   className={`font-satoshi text-left text-sm font-bold md:text-lg transition-colors duration-1400 text-muted-foreground`}
                 >
-                  Promise: A space that knows what it's for.
+                  Promise: A brand that knows what it is, and what it isn't.
                 </p>
                 <SplitText
                   text="The story you tell about your business is the business. If your message is unclear, your value gets missed. We help founders articulate what they do, why it matters, and how to communicate it in a way that builds trust. From brand positioning to investor-facing narrative, we shape the story that helps your business resonate."
@@ -164,16 +164,16 @@ export default function CoreOverview() {
                 <li className="ml-5 text-left">
                   Founder Narrative Development
                 </li>
+                <li className="ml-5 text-left">Pitch Deck Storytelling</li>
+                <li className="ml-5 text-left">Brand Positioning</li>
                 <li className="ml-5 text-left">
-                  Architectural Design and Consulting
+                  Offer Clarity and Market Framing
                 </li>
-                <li className="ml-5 text-left">Spatial Brand Strategy</li>
                 <li className="ml-5 text-left">
-                  Workspace and Studio Design Direction
+                  Website Copy and Creative Direction
                 </li>
-                <li className="ml-5 text-left">Experience Concepting</li>
                 <li className="ml-5 text-left">
-                  Physical Experience Alignment
+                  Content Strategy and Messaging Frameworks
                 </li>
               </ul>
             </div>
@@ -219,7 +219,7 @@ export default function CoreOverview() {
                 <p
                   className={`font-satoshi text-left text-sm font-bold md:text-lg transition-colors duration-1400 text-muted-foreground`}
                 >
-                  Promise: A brand that knows what it is, and what it isn't.
+                  Promise: A space that knows what it's for.
                 </p>
                 <SplitText
                   text="Your environment shapes everything. The spaces surrounding your business, physical, digital, and experiential, all influence how people perceive your brand, trust your work, and engage with what you offer. We help bring intentionality to those environments so they reflect the level of what you're building."
@@ -240,18 +240,15 @@ export default function CoreOverview() {
               >
                 <li className="list-none font-bold text-left">Services:</li>
                 <li className="ml-5 text-left">
-                  Founder Narrative Development
+                  Architectural Design and Consulting
                 </li>
-                <li className="ml-5 text-left">Pitch Deck Storytelling</li>
-                <li className="ml-5 text-left">Brand Positioning</li>
+                <li className="ml-5 text-left">Spatial Brand Strategy</li>
                 <li className="ml-5 text-left">
-                  Offer Clarity and Market Framing
+                  Workspace and Studio Design Direction
                 </li>
+                <li className="ml-5 text-left">Experience Concepting</li>
                 <li className="ml-5 text-left">
-                  Website Copy and Creative Direction
-                </li>
-                <li className="ml-5 text-left">
-                  Content Strategy and Messaging Frameworks
+                  Physical Experience Alignment
                 </li>
               </ul>
             </div>
