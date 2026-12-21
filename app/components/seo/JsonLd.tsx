@@ -10,7 +10,7 @@ const organizationSchema = {
   logo: `${BASE_URL}/logo.png`,
   email: CONTACT_EMAIL,
   description:
-    "A creative advisory for founders. We design brands, build business systems, and connect the whole picture, Space, Story, System.",
+    "A creative advisory for founders. We design brands, build business systems, and connect the whole picture, Story, Space, System.",
   sameAs: [
     "https://www.linkedin.com/company/clarkcreative-group/",
   ],

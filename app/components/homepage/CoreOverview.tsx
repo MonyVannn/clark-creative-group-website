@@ -3,11 +3,9 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import SplitText from "../ui/SplitText";
-import SpaceSketchModel from "../ui/CoreOverview/SpaceSketchModel";
-import StorySketchModel from "../ui/CoreOverview/StorySketchModel";
-import SystemSketchModel from "../ui/CoreOverview/SystemSketchModel";
+import Cube from "../v2/Cube";
 import { usePreloader } from "../PreloaderContext";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -106,9 +104,17 @@ export default function CoreOverview() {
             className={`flex flex-col md:flex-row lg:grid lg:grid-rows-subgrid lg:row-span-5 gap-6 p-6 lg:p-8 transition-colors duration-1400`}
           >
             {/* Model container for Story */}
-            <div className="w-full md:w-1/2 lg:w-full h-72 lg:h-120 order-0 md:order-2 lg:order-0">
-              {/* Model layer */}
-              <StorySketchModel className="w-full h-full" />
+            <div className="w-full md:w-1/2 lg:w-full h-72 lg:h-96 order-0 md:order-2 lg:order-0">
+              {/* The cutaway cube (was the 3D sketch model) */}
+              <button
+                type="button"
+                className="pillar-cube opens cubebtn"
+                aria-pressed="false"
+                aria-label="Story: open the cube"
+                style={{ "--i": 0 } as CSSProperties}
+              >
+                <Cube kind="story" px={230} />
+              </button>
             </div>
 
             <div className="flex flex-col gap-3 w-full md:w-1/2 lg:contents">
@@ -184,9 +190,17 @@ export default function CoreOverview() {
             className={`flex flex-col md:flex-row lg:grid lg:grid-rows-subgrid lg:row-span-5 gap-6 p-6 lg:p-8 transition-colors duration-1400`}
           >
             {/* Model container for Space */}
-            <div className="w-full md:w-1/2 lg:w-full h-72 lg:h-120 ">
-              {/* Model layer */}
-              <SpaceSketchModel className="w-full h-full" />
+            <div className="w-full md:w-1/2 lg:w-full h-72 lg:h-96 ">
+              {/* The cutaway cube (was the 3D sketch model) */}
+              <button
+                type="button"
+                className="pillar-cube opens cubebtn"
+                aria-pressed="false"
+                aria-label="Space: open the cube"
+                style={{ "--i": 1 } as CSSProperties}
+              >
+                <Cube kind="space" px={230} />
+              </button>
             </div>
 
             <div className="flex flex-col gap-3 w-full md:w-1/2 lg:contents">
@@ -259,9 +273,17 @@ export default function CoreOverview() {
             className={`flex flex-col md:flex-row lg:grid lg:grid-rows-subgrid lg:row-span-5 gap-6 p-6 lg:p-8 transition-colors duration-1400 overflow-hidden`}
           >
             {/* Model container for System */}
-            <div className="w-full md:w-1/2 lg:w-full h-72 lg:h-120 ">
-              {/* Model layer */}
-              <SystemSketchModel className="w-full h-full" />
+            <div className="w-full md:w-1/2 lg:w-full h-72 lg:h-96 ">
+              {/* The cutaway cube (was the 3D sketch model) */}
+              <button
+                type="button"
+                className="pillar-cube opens cubebtn"
+                aria-pressed="false"
+                aria-label="System: open the cube"
+                style={{ "--i": 2 } as CSSProperties}
+              >
+                <Cube kind="system" px={230} />
+              </button>
             </div>
 
             <div className="flex flex-col gap-3 w-full md:w-1/2 lg:contents">

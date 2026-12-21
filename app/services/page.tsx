@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/services" },
   title: "Services",
   description:
-    "Explore our service offerings across Space, Story, and System, from brand identity and content strategy to operational workflows, CRM, and automation.",
+    "Explore our service offerings across Story, Space, and System, from brand identity and content strategy to operational workflows, CRM, and automation.",
   openGraph: {
     type: "website",
     siteName: "Clark Creative Group",

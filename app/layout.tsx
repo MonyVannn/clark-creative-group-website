@@ -8,6 +8,7 @@ import { PreloaderProvider } from "./components/PreloaderContext";
 import JsonLd from "./components/seo/JsonLd";
 import { SITE_URL } from "./lib/site";
 import "./globals.css";
+import "./components/v2/v2.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
     template: "%s | Clark Creative Group",
   },
   description:
-    "A creative advisory for founders. We design brands, build business systems, and connect the whole picture, Space, Story, System.",
+    "A creative advisory for founders. We design brands, build business systems, and connect the whole picture, Story, Space, System.",
   openGraph: {
     type: "website",
     locale: "en_US",

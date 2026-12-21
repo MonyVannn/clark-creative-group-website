@@ -1,17 +1,17 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
-import SpaceSketchModel from "../ui/CoreOverview/SpaceSketchModel";
-import StorySketchModel from "../ui/CoreOverview/StorySketchModel";
-import SystemSketchModel from "../ui/CoreOverview/SystemSketchModel";
+import Cube, { type CubeKind } from "../v2/Cube";
 
 type ListOrderItem = "front" | "middle" | "back";
 
 interface ShuffleCardsProps {
   onActiveCardChange?: (index: number) => void;
+  /** Turn to this card (0 Story, 1 Space, 2 System) when it changes. */
+  jumpTo?: number | null;
 }
 
-const ShuffleCards = ({ onActiveCardChange }: ShuffleCardsProps) => {
+const ShuffleCards = ({ onActiveCardChange, jumpTo }: ShuffleCardsProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const hasEnteredView = useInView(containerRef, { once: true, amount: 0.35 });
 
@@ -27,6 +27,16 @@ const ShuffleCards = ({ onActiveCardChange }: ShuffleCardsProps) => {
       onActiveCardChange(activeIndex);
     }
   }, [order, onActiveCardChange]);
+
+  // Turn to the card a link asked for. Done while rendering (not in an effect) so it happens once per change.
+  const [lastJump, setLastJump] = useState<number | null>(null);
+  if (jumpTo != null && jumpTo !== lastJump && jumpTo >= 0 && jumpTo <= 2) {
+    const next: ListOrderItem[] = ["back", "back", "back"];
+    next[jumpTo] = "front";
+    next[(jumpTo + 1) % 3] = "middle";
+    setLastJump(jumpTo);
+    setOrder(next);
+  }
 
   const handleShuffle = (direction: "left" | "right") => {
     const orderCopy = [...order];
@@ -45,23 +55,23 @@ const ShuffleCards = ({ onActiveCardChange }: ShuffleCardsProps) => {
     >
       <div className="relative h-[450px] w-[350px]">
         <Card
-          Icon={SpaceSketchModel}
-          title="Space"
-          description="Your environment shapes everything."
+          kind="story"
+          title="Story"
+          description="The story you tell about your business is the business."
           handleShuffle={handleShuffle}
           position={order[0]}
           revealLayout={hasEnteredView}
         />
         <Card
-          Icon={StorySketchModel}
-          title="Story"
-          description="The story you tell about your business is the business."
+          kind="space"
+          title="Space"
+          description="Your environment shapes everything."
           handleShuffle={handleShuffle}
           position={order[1]}
           revealLayout={hasEnteredView}
         />
         <Card
-          Icon={SystemSketchModel}
+          kind="system"
           title="System"
           description="Business systems multiply your best work."
           handleShuffle={handleShuffle}
@@ -96,7 +106,7 @@ interface CardProps {
   title: string;
   description: string;
   position: ListOrderItem;
-  Icon: React.ElementType;
+  kind: CubeKind;
   revealLayout: boolean;
 }
 
@@ -105,7 +115,7 @@ const Card = ({
   title,
   description,
   position,
-  Icon,
+  kind,
   revealLayout,
 }: CardProps) => {
   const mousePosRef = useRef(0);
@@ -171,8 +181,11 @@ const Card = ({
         draggable ? "cursor-grab active:cursor-grabbing" : "cursor-pointer"
       }`}
     >
-      <div className="h-56 w-56 pointer-events-none mb-2">
-        <Icon className="w-full h-full" />
+      {/* The cutaway cube. The card in front has its cube open. */}
+      <div
+        className={`card-cube opens ${position === "front" ? "open" : ""} flex h-56 w-56 items-end justify-center pointer-events-none mb-2`}
+      >
+        <Cube kind={kind} px={230} entrance={false} />
       </div>
       <h3 className="text-center text-3xl font-semibold text-slate-100 font-clash-display">
         {title}

@@ -1,51 +1,12 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ShuffleCards from "./ShuffleCards";
 import SquareSketch from "../ui/SquareSketch";
 import SplitText from "../ui/SplitText";
-import RectangleSketch from "../ui/RectangleSketch";
 import RotationLine from "../ui/RotationLine";
-
-const SERVICES_DATA = [
-  {
-    id: "01",
-    title: "SPACE",
-    description:
-      "Your environment shapes everything. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl.",
-    list: [
-      "Architectural Design & Consulting",
-      "Brand Environment Audits",
-      "Workspace & Studio Design Direction",
-      "Community & Social Environment Strategy",
-    ],
-  },
-  {
-    id: "02",
-    title: "STORY",
-    description:
-      "The story you tell about your business is the business. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas.",
-    list: [
-      "Brand Identity & Messaging",
-      "Content Strategy & Copywriting",
-      "Campaign Development",
-      "Digital Presence & Web Design",
-    ],
-  },
-  {
-    id: "03",
-    title: "SYSTEM",
-    description:
-      "Business systems multiply your best work. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl.",
-    list: [
-      "Operational Workflows",
-      "Sales Funnel Optimization",
-      "CRM Implementation",
-      "Automation & Tool Integration",
-    ],
-  },
-];
+import { PILLARS, SHOW_MEANINGS, type PillarId } from "@/app/lib/pillars";
 
 const easeOutSnappy = [0.22, 1, 0.36, 1] as const;
 const easeInQuick = [0.4, 0, 1, 1] as const;
@@ -76,8 +37,23 @@ const copyItem = {
 
 export default function ServicesDetailsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  // A link such as /services#space (the doors on Home) turns the cards to that pillar.
+  const [jumpTo, setJumpTo] = useState<number | null>(null);
+  // The service whose plain meaning is showing, if any.
+  const [openService, setOpenService] = useState<string | null>(null);
 
-  const activeService = SERVICES_DATA[activeIndex] || SERVICES_DATA[0];
+  useEffect(() => {
+    const fromHash = () => {
+      const id = window.location.hash.replace("#", "") as PillarId;
+      const idx = PILLARS.findIndex((p) => p.id === id);
+      if (idx !== -1) setJumpTo(idx);
+    };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    return () => window.removeEventListener("hashchange", fromHash);
+  }, []);
+
+  const activeService = PILLARS[activeIndex] || PILLARS[0];
 
   const textColor = "text-foreground";
   const transition = "transition-colors duration-1000";
@@ -86,6 +62,10 @@ export default function ServicesDetailsSection() {
     <section
       className={`relative w-full max-w-7xl mx-auto px-8 py-24 z-10 ${textColor} ${transition}`}
     >
+      {/* Landing points for /services#story, #space and #system */}
+      {PILLARS.map((p) => (
+        <span key={p.id} id={p.id} className="absolute top-0 block scroll-mt-24" aria-hidden="true" />
+      ))}
       <div className="pb-16 md:pb-24 max-w-3xl relative z-10">
         <SquareSketch className="absolute -top-44 left-0 w-150 h-150 opacity-20 pointer-events-none rotate-12 " />
 
@@ -101,7 +81,7 @@ export default function ServicesDetailsSection() {
           splitType="lines"
           textAlign="left"
           className={`font-satoshi text-lg md:text-xl leading-relaxed  ${transition}`}
-          text="Our services connect your space, your story, and your systems. They transform how you work, communicate, and grow. Explore each core pillar below to see how we bring clarity and strength to every part of your business."
+          text="Our services connect your story, your space, and your systems. They transform how you work, communicate, and grow. Explore each core pillar below to see how we bring clarity and strength to every part of your business."
         />
       </div>
       <div className="flex flex-col lg:flex-row relative items-center lg:items-start lg:gap-8 xl:gap-10">
@@ -109,7 +89,7 @@ export default function ServicesDetailsSection() {
         <div className="w-full lg:w-[65%] lg:min-w-0 lg:shrink-0 flex items-center justify-center relative z-20">
           <RotationLine className="scale-50 absolute hidden md:block md:-bottom-18" />
           <div className="flex items-center justify-center transform scale-[0.6] sm:scale-[0.7] md:scale-[0.65] lg:scale-[0.75] xl:scale-[0.9] origin-center z-10 w-full h-full">
-            <ShuffleCards onActiveCardChange={setActiveIndex} />
+            <ShuffleCards onActiveCardChange={setActiveIndex} jumpTo={jumpTo} />
           </div>
         </div>
 
@@ -133,21 +113,61 @@ export default function ServicesDetailsSection() {
                 >
                   <motion.p
                     variants={copyItem}
-                    className="mb-10 text-justify w-full"
+                    className="mb-2 w-full font-clash-display text-base md:text-lg tracking-normal text-accent"
                   >
-                    {activeService.description}
+                    {activeService.promise}
                   </motion.p>
-                  {activeService.list.map((item, idx) => (
+                  {activeService.body.map((para, idx) => (
                     <motion.p
-                      key={`${activeService.id}-${idx}`}
+                      key={`${activeService.id}-body-${idx}`}
                       variants={copyItem}
-                      className={`flex items-center justify-center lg:justify-start text-center lg:text-left w-full ${
-                        idx > 0 ? "mt-4" : ""
+                      className={`w-full text-left text-sm md:text-lg leading-relaxed tracking-normal ${
+                        idx === activeService.body.length - 1 ? "mb-8" : "mb-4"
                       }`}
                     >
-                      {item}
+                      {para}
                     </motion.p>
                   ))}
+                  <ul className="w-full border-t border-border/20 text-left tracking-normal">
+                    {activeService.services.map((service) => {
+                      const open = SHOW_MEANINGS && openService === service.name;
+                      return (
+                        <motion.li
+                          key={`${activeService.id}-${service.name}`}
+                          variants={copyItem}
+                          className="border-b border-border/20"
+                        >
+                          {SHOW_MEANINGS ? (
+                            <>
+                              <button
+                                type="button"
+                                aria-expanded={open}
+                                onMouseEnter={() => setOpenService(service.name)}
+                                onFocus={() => setOpenService(service.name)}
+                                onClick={() => setOpenService(open ? null : service.name)}
+                                className={`block w-full cursor-pointer py-3 text-left text-sm md:text-base font-medium leading-snug transition-all duration-200 focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent ${
+                                  open ? "pl-2 text-accent" : "text-foreground"
+                                }`}
+                              >
+                                {service.name}
+                              </button>
+                              <p
+                                className={`grid text-sm md:text-[15px] leading-normal text-muted-foreground transition-[grid-template-rows,opacity,padding] duration-300 ${
+                                  open ? "grid-rows-[1fr] pb-3 opacity-100" : "grid-rows-[0fr] opacity-0"
+                                }`}
+                              >
+                                <span className="overflow-hidden">{service.meaning}</span>
+                              </p>
+                            </>
+                          ) : (
+                            <span className="block py-3 text-sm md:text-base font-medium leading-snug">
+                              {service.name}
+                            </span>
+                          )}
+                        </motion.li>
+                      );
+                    })}
+                  </ul>
                 </motion.div>
               </AnimatePresence>
             </div>

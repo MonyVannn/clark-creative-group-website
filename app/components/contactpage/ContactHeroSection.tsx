@@ -21,7 +21,7 @@ export default function ContactHeroSection() {
             Thirty minutes.
           </AnimatedCopy>
           <AnimatedCopy as="span" className="block">
-            Your vision, your business, and where Space, Story, or System
+            Your vision, your business, and where Story, Space, or System
             creates the most momentum.
           </AnimatedCopy>
         </div>

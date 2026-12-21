@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, type Variants } from "framer-motion";
 import { FiArrowRight } from "react-icons/fi";
+import { FORMS_API } from "@/app/lib/site";
 
 const inputClass =
   "w-full rounded-none border border-border/20 bg-background/70 px-4 py-3 font-satoshi text-sm text-foreground placeholder:text-foreground/35 outline-none transition-colors focus:border-accent";
@@ -60,7 +61,7 @@ export default function MessageForm() {
 
     setIsSubmitting(true);
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(`${FORMS_API}/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formState),

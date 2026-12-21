@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
   title: "Contact",
   description:
-    "Start with a thirty-minute conversation. Share your vision and discover where Space, Story, or System creates the most momentum for your business.",
+    "Start with a thirty-minute conversation. Share your vision and discover where Story, Space, or System creates the most momentum for your business.",
   openGraph: {
     type: "website",
     siteName: "Clark Creative Group",

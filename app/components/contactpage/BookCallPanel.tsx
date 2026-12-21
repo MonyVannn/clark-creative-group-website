@@ -10,6 +10,7 @@ import {
   FiClock,
   FiGlobe,
 } from "react-icons/fi";
+import { FORMS_API } from "@/app/lib/site";
 
 const FALLBACK_TIMEZONE = "America/Los_Angeles";
 
@@ -264,7 +265,7 @@ export default function BookCallPanel() {
         String(selectedDate!.getDate()).padStart(2, "0"),
       ].join("-");
 
-      const res = await fetch("/api/request-call", {
+      const res = await fetch(`${FORMS_API}/request-call`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

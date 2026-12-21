@@ -1,0 +1,76 @@
+/**
+ * The three pillars, in their one order: Story, Space, System.
+ * Names, promises, paragraphs and service lists are the approved copy (v10, Apr 15), word for word.
+ */
+
+/**
+ * The plain-language line that shows when a visitor points at (or taps) a service name.
+ * These sixteen lines are DRAFTS waiting on Roger and Hattie. Set this to false to hide them all.
+ */
+export const SHOW_MEANINGS = true;
+
+export type PillarId = "story" | "space" | "system";
+
+export type Pillar = {
+  id: PillarId;
+  name: string;
+  how: string;
+  promise: string;
+  body: string[];
+  services: { name: string; meaning: string }[];
+};
+
+export const PILLARS: Pillar[] = [
+  {
+    id: "story",
+    name: "Story",
+    how: "how your business communicates",
+    promise: "A brand that knows what it is, and what it isn't.",
+    body: [
+      "The story you tell about your business is the business. If your message is unclear, your value gets missed. We help founders articulate what they do, why it matters, and how to communicate it in a way that builds trust.",
+      "From brand positioning to investor-facing narrative, we shape the story that helps your business resonate.",
+    ],
+    services: [
+      { name: "Founder Narrative Development", meaning: "Your own story, written so people understand why you started this." },
+      { name: "Pitch Deck Storytelling", meaning: "An investor deck that tells one clear story, from the first slide to the ask." },
+      { name: "Brand Positioning", meaning: "One sentence on who you are for and why you, that your whole team can say." },
+      { name: "Offer Clarity and Market Framing", meaning: "What you sell, for whom and at what price, said so a stranger understands it." },
+      { name: "Website Copy and Creative Direction", meaning: "The words on your website, and a clear brief for how it should look and feel." },
+      { name: "Content Strategy and Messaging Frameworks", meaning: "What to say and post each month, so all of it sounds like you." },
+    ],
+  },
+  {
+    id: "space",
+    name: "Space",
+    how: "how your business feels",
+    promise: "A space that knows what it's for.",
+    body: [
+      "Your environment shapes everything. The spaces surrounding your business, physical, digital, and experiential, all influence how people perceive your brand, trust your work, and engage with what you offer.",
+      "We help bring intentionality to those environments so they reflect the level of what you're building.",
+    ],
+    services: [
+      { name: "Architectural Design and Consulting", meaning: "Drawings and guidance for a building or a remodel, from an architect." },
+      { name: "Spatial Brand Strategy", meaning: "How your brand shows up in a room: what people see, touch and remember." },
+      { name: "Workspace and Studio Design Direction", meaning: "A plan for your office or studio, so it works for the people in it." },
+      { name: "Experience Concepting", meaning: "The idea for an event, a visit or a stay, sketched before you spend on it." },
+      { name: "Physical Experience Alignment", meaning: "A walk through your place as a guest would take it, and a list of what to fix." },
+    ],
+  },
+  {
+    id: "system",
+    name: "System",
+    how: "how your business functions",
+    promise: "A business that knows what to do without you.",
+    body: [
+      "A strong voice can create attention but systems create persistent momentum. We build operations that support growth, reduce friction, and create a more functional business behind the scenes.",
+      "This is where strategy becomes execution.",
+    ],
+    services: [
+      { name: "Business “Second Brain” Design", meaning: "One place where the business keeps what it knows, so less of it lives in your head." },
+      { name: "Client Journey Design", meaning: "Every step a client takes with you, from the first hello to the thank-you, drawn out and smoothed." },
+      { name: "Lead Capture and Follow-Up Systems", meaning: "Forms and follow-up messages, so no inquiry sits unanswered." },
+      { name: "CRM and Workflow Strategy", meaning: "Your contacts and your to-dos in one tool your team will use." },
+      { name: "Internal Process Design", meaning: "How the work gets done, written down so someone new can do it." },
+    ],
+  },
+];

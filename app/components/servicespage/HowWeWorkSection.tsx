@@ -36,7 +36,7 @@ export default function HowWeWorkSection() {
           splitType="lines"
           textAlign="left"
           className={`font-satoshi text-lg md:text-xl leading-relaxed ${mutedTextColor} ${transition}`}
-          text="We're a small team of designers, developers, and strategists who are passionate about creating beautiful and functional websites."
+          text="Our work is intentionally interdisciplinary. We look at the full picture of what you're building and identify where clarity, refinement, and structure will create the most leverage."
         />
       </div>
 
@@ -68,7 +68,7 @@ const GridCards = () => {
           index={1}
           title="Build"
           title2=""
-          description="Three months. Deep work across brand, systems, and strategy. We build the infrastructure for your next stage of growth."
+          description="Thirty to sixty days. Deep work across brand, systems, and strategy. We build the infrastructure for your next stage of growth."
           src="https://images.unsplash.com/photo-1574169208507-84376144848b?q=80&w=2379&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
         />
         <VisionStyleCard

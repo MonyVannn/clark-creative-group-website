@@ -107,13 +107,13 @@ export default function WholePictureSection() {
             ref={headlineRef}
             className={`font-clash-display text-4xl font-semibold leading-tight md:text-5xl lg:text-6xl transition-colors duration-1400 text-foreground`}
           >
-            A business that knows itself.
+            Everything pulling in the same direction.
           </h2>
           <p
             ref={subheadRef}
             className={`font-satoshi max-w-2xl text-base font-medium md:text-lg transition-colors duration-1400 text-muted-foreground`}
           >
-            Story, space, and system, woven into one thread.
+            Story, space and system, designed together.
           </p>
         </div>
 

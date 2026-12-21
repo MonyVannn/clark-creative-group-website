@@ -4,6 +4,7 @@ import { useState } from "react";
 import { FiArrowRight } from "react-icons/fi";
 import { usePageTransition } from "../transitions/TransitionProvider";
 import Link from "next/link";
+import { FORMS_API } from "@/app/lib/site";
 
 const navLinks = [
   { href: "/", label: "HOME" },
@@ -57,7 +58,7 @@ export default function Footer() {
 
     setIsSubmitting(true);
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(`${FORMS_API}/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -108,7 +109,7 @@ export default function Footer() {
               GROUP
             </p>
             <h3 className="font-satoshi w-2/3 -mt-5 md:-mt-10 text-muted-foreground">
-              We partner with a small number of founders at a time. Every
+              We take on a small number of projects at a time. Every
               engagement gets our full attention and our full creativity. If
               you&apos;re building something that doesn&apos;t fit neatly into
               one category, we might be your people.
@@ -160,8 +161,8 @@ export default function Footer() {
               GET IN TOUCH
             </h3>
             <p className="mt-2 font-satoshi text-sm text-muted-foreground">
-              Thirty minutes. Your vision, your business, and where Space,
-              Story, or System creates the most momentum.
+              Thirty minutes. Your vision, your business, and where Story,
+              Space, or System creates the most momentum.
             </p>
             <form onSubmit={handleSubmit} className="mt-6 space-y-6">
               <div className="grid gap-6 sm:grid-cols-2">
@@ -300,7 +301,7 @@ export default function Footer() {
       <div className="relative z-10 border-t border-border/20">
         <div className="container-wide mx-auto flex flex-col items-center justify-between gap-4 px-6 py-4 lg:flex-row lg:px-16">
           <p className="max-w-2xl text-center font-satoshi text-[10px] leading-relaxed text-muted-foreground lg:text-left">
-            Creators of Visionary Lives and Businesses
+            A design studio and advisory.
           </p>
           <p className="shrink-0 font-satoshi text-[10px] text-muted-foreground">
             © {new Date().getFullYear()} Clark Creative Group

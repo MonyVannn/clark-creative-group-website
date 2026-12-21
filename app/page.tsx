@@ -1,28 +1,27 @@
 import type { Metadata } from "next";
-import { SHARE_IMAGE } from "./lib/site";
+import { SHARE_IMAGE, WHAT_WE_ARE } from "./lib/site";
 import Header from "./components/header/Header";
-import HeroSection from "./components/homepage/HeroSection";
-import IntroSection from "./components/homepage/IntroSection";
+import WelcomeHero from "./components/homepage/WelcomeHero";
+import IntroLeadIn from "./components/homepage/IntroLeadIn";
 import TargetAudienceSection from "./components/homepage/TargetAudienceSection";
 import CoreOverview from "./components/homepage/CoreOverview";
 import WholePictureSection from "./components/homepage/WholePictureSection";
-import HowWeWorkSection from "./components/homepage/HowWeWorkSection";
-import TestimonialSection from "./components/homepage/TestimonialSection";
+import TiersSection from "./components/homepage/TiersSection";
+import CaseCards from "./components/homepage/CaseCards";
+import V2Motion from "./components/v2/V2Motion";
 import Footer from "./components/footer/Footer";
 import Line from "./components/ui/Line";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
-  title: "Clark Creative Group | Creative Advisory for Founders",
-  description:
-    "Creators of visionary lives and businesses. We design brands, build business systems, and connect the whole picture, Space, Story, System.",
+  title: { absolute: "Clark Creative Group | Design Studio and Advisory" },
+  description: WHAT_WE_ARE,
   openGraph: {
     type: "website",
     siteName: "Clark Creative Group",
     images: [SHARE_IMAGE],
-    title: "Clark Creative Group | Creative Advisory for Founders",
-    description:
-      "A creative advisory for founders. Brand design, business systems, and strategy, all connected.",
+    title: "Clark Creative Group | Design Studio and Advisory",
+    description: WHAT_WE_ARE,
     url: "/",
   },
 };
@@ -32,20 +31,21 @@ export default function Home() {
     <main className="relative min-h-screen bg-transparent">
       {/* Header */}
       <Header />
-      <div className="relative min-h-screen">
+      <div className="relative min-h-screen overflow-x-clip">
         {/* Grid area - white visible outside via parent padding */}
 
         <div className="relative z-10  lg:px-16">
-          <HeroSection />
-          <IntroSection />
+          <WelcomeHero />
+          <IntroLeadIn />
           <CoreOverview />
           <WholePictureSection />
-          <HowWeWorkSection />
-          <TestimonialSection />
+          <TiersSection />
+          <CaseCards />
         </div>
         <TargetAudienceSection />
       </div>
       <Footer />
+      <V2Motion />
     </main>
   );
 }
