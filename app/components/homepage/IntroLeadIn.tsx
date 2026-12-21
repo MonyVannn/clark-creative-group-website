@@ -26,6 +26,12 @@ export default function IntroLeadIn() {
           their business and their life. Others don&apos;t know who to trust or
           where to start.
         </CopyReveal>
+        {/* v10, word for word: the approved intro stays until Roger and Hattie change it */}
+        <p className="max-w-3xl font-satoshi text-lg leading-relaxed text-center md:text-xl text-muted-foreground">
+          We work with founders who have a strong vision but need the right
+          environment, messaging, and execution to bring it to life at a higher
+          level. We align how your business feels, communicates, and functions.
+        </p>
         <div className="flex w-full max-w-3xl flex-col items-center gap-8">
           <CopyReveal
             as="div"
