@@ -23,20 +23,20 @@ const teamMembers: {
   {
     id: "01",
     name: "Roger Clark",
-    position: "Award winning designer with a systems mind",
+    position: "Co-founder · Architecture & Systems",
     linkedin: "https://www.linkedin.com/in/roger-clark-30a2a0b0/",
-    bio1: "Roger is grounded, resourceful, systematic.",
-    bio2: "With past experience designing legacy residential compounds and wellness sanctuaries, Roger favors design that responds to its context and where every decision serves the whole.",
-    bio3: "A business needs to respond to its founder the same way. At CCG, he brings a design lens to the entire business to weave story, space, and system into one thread.",
+    bio1: "Roger is an architect licensed in Montana and Idaho. His work has ranged from private residences and wellness retreats to the software and operating systems behind growing businesses.",
+    bio2: "He's interested in how things fit together. How a building responds to its surroundings, how a business organizes its work, and how decisions made early on shape what becomes possible later.",
+    bio3: "At Clark Creative Group, Roger leads architectural design, technology, and systems development.",
   },
   {
     id: "02",
     name: "Hattie Clark",
-    position: "Story + Voice + Connection",
+    position: "Co-founder · Story & Partnerships",
     linkedin: "https://www.linkedin.com/in/hattie-clark-5a8161105/",
-    bio1: "She asks the questions most people don't, listens to the half-formed version of what you're trying to say, and hands it back in a way that actually lands. Clear. Honest. Usable.",
-    bio2: "Founders usually walk away from conversations with her with two things: clarity on their message, and a clearer sense of what to do next. She reflects the story back to you clearly and helps shape where it goes next. As a natural connector, she often knows exactly who or what could strengthen what you're building.",
-    bio3: "If you're interested in having Hattie host you on a podcast or lead an in-person brand experience, you can note that in the contact form.",
+    bio1: "Hattie has a way of listening to the half-formed version of an idea and handing it back in words that feel like your own.",
+    bio2: "Her work spans brand storytelling, interviews, creative partnerships, and in-person experiences. She's particularly interested in the conversations and relationships that give an idea somewhere to go.",
+    bio3: "At Clark Creative Group, Hattie leads storytelling, communications, and strategic partnerships.",
   },
 ];
 

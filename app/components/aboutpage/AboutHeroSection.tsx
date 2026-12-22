@@ -22,14 +22,18 @@ export default function AboutHeroSection() {
 
         <div className="font-satoshi text-center md:text-right font-medium uppercase text-foreground text-sm md:text-base leading-relaxed tracking-wider space-y-6 max-w-sm md:max-w-lg lg:max-w-2xl xl:max-w-2xl mt-20 md:mt-40 mb-12">
           <AnimatedCopy as="span" className="block">
-            Clark Creative Group started when Roger and Hattie Clark, childhood
-            friends turned life partners, decided to take everything they knew
-            about design, narrative, and strategy, and put it to work for
-            founders who think the way they do.
+            We&apos;re Roger and Hattie Clark. Childhood friends, life
+            partners, and the founders of Clark Creative Group.
           </AnimatedCopy>
           <AnimatedCopy as="span" className="block">
-            You get a lot further when these parts of your life start pulling in
-            the same direction.
+            Our backgrounds are in architecture, design, storytelling, and
+            building relationships. Over the years, those interests have grown
+            into a shared practice of designing businesses, places, and
+            experiences.
+          </AnimatedCopy>
+          <AnimatedCopy as="span" className="block">
+            We work with people who care about what they&apos;re building and
+            how they want to live along the way.
           </AnimatedCopy>
         </div>
 
@@ -42,7 +46,7 @@ export default function AboutHeroSection() {
             }}
             className="cursor-pointer bg-accent hover:bg-accent/80 px-8 py-4 font-satoshi font-bold uppercase text-accent-foreground tracking-widest transition-colors duration-300"
           >
-            Talk To Us
+            Talk to us
           </Link>
         </div>
       </div>

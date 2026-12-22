@@ -6,6 +6,7 @@ import Footer from "../components/footer/Footer";
 import AboutHeroSection from "../components/aboutpage/AboutHeroSection";
 import TeamSection from "../components/aboutpage/TeamSection";
 import VisionSection from "../components/aboutpage/VisionSection";
+import BeyondSection from "../components/aboutpage/BeyondSection";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
@@ -32,6 +33,7 @@ export default function About() {
           <AboutHeroSection />
           <TeamSection />
           <VisionSection />
+          <BeyondSection />
         </div>
       </div>
       <Footer />
