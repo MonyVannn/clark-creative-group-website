@@ -10,6 +10,7 @@ import React, {
 import { AnimatePresence, motion } from "framer-motion";
 import { FiArrowRight } from "react-icons/fi";
 import { usePageTransition } from "../transitions/TransitionProvider";
+import ThemeSwitch from "./ThemeSwitch";
 
 export const Nav = () => {
   const [active, setActive] = useState(false);
@@ -197,7 +198,7 @@ const HamburgerButton = ({
 const FooterCTAs = ({ onNavigate }: { onNavigate: (href: string) => void }) => {
   return (
     <>
-      <div className="absolute bottom-7 left-2 flex gap-4 md:left-8 md:flex-col">
+      <div className="absolute bottom-5 left-2 flex items-center gap-4 md:left-8 md:flex-col md:items-start">
         {SOCIAL_CTAS.map((l, idx) => {
           return (
             <motion.a
@@ -219,6 +220,13 @@ const FooterCTAs = ({ onNavigate }: { onNavigate: (href: string) => void }) => {
             </motion.a>
           );
         })}
+        <motion.div
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0, transition: { delay: 1.125, duration: 0.5, ease: "easeInOut" } }}
+          exit={{ opacity: 0, y: -8 }}
+        >
+          <ThemeSwitch />
+        </motion.div>
       </div>
 
       <motion.button
@@ -234,7 +242,7 @@ const FooterCTAs = ({ onNavigate }: { onNavigate: (href: string) => void }) => {
         }}
         exit={{ opacity: 0, y: 8 }}
         onClick={() => onNavigate("/contact")}
-        className="font-satoshi cursor-pointer absolute bottom-4 right-4 flex items-center gap-2 rounded-full bg-foreground px-5 py-3 text-lg uppercase text-accent-foreground transition-colors hover:bg-foreground/50 hover:text-accent-foreground md:px-6 md:text-2xl"
+        className="font-satoshi cursor-pointer absolute bottom-4 right-4 flex items-center gap-2 rounded-full bg-foreground px-5 py-3 text-lg uppercase text-background transition-colors hover:bg-foreground/50 hover:text-background md:px-6 md:text-2xl"
       >
         <span>contact us</span> <FiArrowRight />
       </motion.button>

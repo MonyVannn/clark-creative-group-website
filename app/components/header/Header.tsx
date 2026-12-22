@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { usePageTransition } from "../transitions/TransitionProvider";
+import ThemeSwitch from "./ThemeSwitch";
 
 const navLinks = [
   { href: "/", label: "HOME" },
@@ -120,7 +121,8 @@ export default function Header() {
         </nav>
 
         {/* CTA Button */}
-        <div className="shrink-0 hidden lg:flex">
+        <div className="shrink-0 hidden lg:flex items-center gap-4">
+          <ThemeSwitch />
           <Link
             href="/contact"
             onClick={(e) => {

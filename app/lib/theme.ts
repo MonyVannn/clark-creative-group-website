@@ -10,7 +10,7 @@ export const theme = {
   /** Text on accent (buttons, pills) */
   accentForeground: "#040b22",
   /** CopyReveal wipe blocks; light contrast against dark page bg */
-  copyRevealBlock: "#e5e5e5",
+  copyRevealBlock: "var(--copy-reveal-block)",
   /** Softer sketch / diagram strokes */
   sketchMuted: "#d3d3d3",
   /** Light borders on dark sections (team cards, etc.) */

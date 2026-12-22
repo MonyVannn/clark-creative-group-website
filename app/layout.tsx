@@ -30,6 +30,9 @@ const satoshi = localFont({
   variable: "--font-satoshi",
 });
 
+/** Runs before the page paints. Key name matches THEME_KEY in components/header/ThemeSwitch.tsx. */
+const THEME_BOOT = `(function(){var d=document.documentElement,t="dark";try{var q=new URLSearchParams(location.search).get("theme"),s=localStorage.getItem("clark-theme");if(q==="light"||q==="dark"){s=q;localStorage.setItem("clark-theme",q)}if(s==="light")t="light"}catch(e){}d.setAttribute("data-theme",t)})()`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -58,7 +61,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Sets light or dark before the first paint (dark unless this device chose light, or the link says ?theme=light). */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${clashDisplay.variable} ${satoshi.variable} antialiased`}
       >

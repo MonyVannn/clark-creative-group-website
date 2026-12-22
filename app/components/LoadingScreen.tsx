@@ -127,6 +127,7 @@ export default function LoadingScreen({
         {isLoading && (
           <motion.div
             key="preloader"
+            data-theme="dark"
             exit={{ opacity: 0 }}
             transition={{ duration: 0.8, ease: [0.65, 0, 0.35, 1] }}
             className="fixed inset-0 z-200 flex flex-col justify-end overflow-hidden"
