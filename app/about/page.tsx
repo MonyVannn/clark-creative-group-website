@@ -29,7 +29,7 @@ export default function About() {
     <main className="min-h-screen">
       <Header />
       <div className="relative min-h-screen overflow-x-hidden">
-        <div className="relative z-10 px-8 md:px-6 lg:px-16">
+        <div className="relative z-10 px-6 md:px-12 lg:px-16">
           <AboutHeroSection />
           <TeamSection />
           <VisionSection />

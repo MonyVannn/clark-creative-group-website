@@ -51,8 +51,8 @@ const WORK: Work[] = [
 /** Selected work on Home: three quiet rows. The small cubes show which of the three we did. */
 export default function SelectedWork() {
   return (
-    <section id="work" className="relative w-full scroll-mt-24 px-6 py-28 md:px-12 lg:px-16">
-      <div className="ccg2 mx-auto w-full max-w-6xl">
+    <section id="work" className="relative w-full scroll-mt-24 px-6 py-16 md:px-12 md:py-28 lg:px-16">
+      <div className="ccg2 mx-auto w-full max-w-7xl">
         <h2 className="sh">Selected work</h2>
         <div className="works">
           {WORK.map((w) => (

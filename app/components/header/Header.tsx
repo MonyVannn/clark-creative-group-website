@@ -75,7 +75,8 @@ export default function Header() {
     <header
       className={`sticky top-0 z-50 py-5 backdrop-blur-sm transition-colors duration-1400 bg-transparent `}
     >
-      <div className="px-6 md:px-12 lg:px-16 flex items-center justify-between">
+      <div className="px-6 md:px-12 lg:px-16">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between">
         {/* Brand */}
         <Link
           href="/"
@@ -131,6 +132,7 @@ export default function Header() {
             CONTACT US
           </Link>
         </div>
+      </div>
       </div>
     </header>
   );

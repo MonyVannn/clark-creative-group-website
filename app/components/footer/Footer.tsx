@@ -98,8 +98,8 @@ export default function Footer() {
   return (
     <footer className="relative bg-background text-foreground border-t border-border/30 overflow-hidden z-10">
       {/* Main Content */}
-      <div className="relative z-10 container-wide mx-auto px-6 py-16 lg:px-16">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+      <div className="relative z-10 px-6 py-16 md:px-12 lg:px-16">
+        <div className="mx-auto grid w-full max-w-7xl gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
           {/* Left Column - Contact & Connect */}
           <div className="flex flex-col gap-10 md:gap-12 md:flex-col lg:gap-12">
             <p className="font-clash-display text-4xl text-foreground font-semibold">
@@ -108,7 +108,7 @@ export default function Footer() {
             <p className="font-clash-display text-4xl text-foreground font-semibold -mt-10 md:-mt-14">
               GROUP
             </p>
-            <h3 className="font-satoshi w-2/3 -mt-5 md:-mt-10 text-muted-foreground">
+            <h3 className="font-satoshi w-full max-w-md -mt-5 md:-mt-10 text-muted-foreground">
               We take on a small number of projects at a time. Every
               engagement gets our full attention and our full creativity. If
               you&apos;re building something that doesn&apos;t fit neatly into
@@ -264,7 +264,8 @@ export default function Footer() {
 
       {/* Utility Navigation Bar */}
       <div className="relative z-10 border-t border-border/20 bg-background">
-        <div className="container-wide mx-auto flex flex-col items-center justify-between gap-4 px-6 py-6 lg:flex-row lg:px-16">
+        <div className="px-6 py-6 md:px-12 lg:px-16">
+        <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-4 lg:flex-row">
           <a
             href="/privacy"
             onClick={(e) => {
@@ -295,17 +296,20 @@ export default function Footer() {
             Clark Creative Group
           </span>
         </div>
+        </div>
       </div>
 
       {/* Technical Fine Print */}
       <div className="relative z-10 border-t border-border/20">
-        <div className="container-wide mx-auto flex flex-col items-center justify-between gap-4 px-6 py-4 lg:flex-row lg:px-16">
+        <div className="px-6 py-4 md:px-12 lg:px-16">
+        <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-4 lg:flex-row">
           <p className="max-w-2xl text-center font-satoshi text-[10px] leading-relaxed text-muted-foreground lg:text-left">
             A design studio and advisory.
           </p>
           <p className="shrink-0 font-satoshi text-[10px] text-muted-foreground">
             © {new Date().getFullYear()} Clark Creative Group
           </p>
+        </div>
         </div>
       </div>
     </footer>

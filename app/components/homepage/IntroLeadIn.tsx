@@ -12,11 +12,11 @@ const THREE = [
 /** Under the welcome: who we tend to work with, then the three things, in Roger's words (Dec 2). */
 export default function IntroLeadIn() {
   return (
-    <section className="intro-section relative w-full px-8 py-28 md:px-12 lg:px-16 overflow-x-clip md:overflow-visible">
-      <div className="pointer-events-none absolute top-0 left-0 lg:-top-40 lg:left-40 w-[min(300px,40vh)] h-[min(400px,40vh)] md:w-[min(400px,50vh)] md:h-[min(500px,50vh)] lg:w-[min(600px,55vh)] lg:h-[min(700px,70vh)] xl:w-[min(480px,54vh)] xl:h-[min(800px,75vh)]">
+    <section className="intro-section relative w-full px-6 py-20 md:px-12 md:py-28 lg:px-16 overflow-x-clip md:overflow-visible">
+      <div className="pointer-events-none absolute top-0 left-0 lg:-top-40 lg:left-auto lg:right-40 w-[min(300px,40vh)] h-[min(400px,40vh)] md:w-[min(400px,50vh)] md:h-[min(500px,50vh)] lg:w-[min(600px,55vh)] lg:h-[min(700px,70vh)] xl:w-[min(480px,54vh)] xl:h-[min(800px,75vh)]">
         <HexaSketch className="w-full h-full opacity-30" />
       </div>
-      <div className="relative mx-auto flex w-full max-w-5xl flex-col items-center text-center gap-14 md:gap-16 lg:gap-20">
+      <div className="relative mx-auto flex w-full max-w-5xl flex-col items-center text-center gap-10 md:gap-16 lg:gap-20">
         <CopyReveal
           as="div"
           className="font-satoshi text-3xl font-medium leading-tight text-center md:text-3xl lg:text-4xl text-foreground"

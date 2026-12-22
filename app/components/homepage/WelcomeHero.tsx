@@ -17,8 +17,8 @@ const DOORS: { kind: CubeKind; name: string; line: string; href: string }[] = [
  */
 export default function WelcomeHero() {
   return (
-    <section className="ccg2 relative px-6 pb-20 pt-10 md:px-12 md:pt-16 lg:min-h-[calc(100dvh-5rem)] lg:px-12 lg:pt-[clamp(1.5rem,4vh,4rem)]">
-      <div className="welcome">
+    <section className="ccg2 relative px-6 pb-20 pt-10 md:px-12 md:pt-16 lg:min-h-[calc(100dvh-5rem)] lg:px-16 lg:pt-[clamp(1.5rem,4vh,4rem)]">
+      <div className="welcome mx-auto w-full max-w-7xl">
         <p className="hello" aria-hidden="true">
           Welcome.
         </p>

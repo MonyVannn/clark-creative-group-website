@@ -74,9 +74,9 @@ export default function CoreOverview() {
   return (
     <section
       ref={sectionRef}
-      className="relative py-24 md:py-32 lg:py-40 overflow-x-hidden px-6 md:px-12 lg:px-16"
+      className="relative py-16 md:py-28 overflow-x-hidden px-6 md:px-12 lg:px-16"
     >
-      <div className="flex flex-col gap-12 md:gap-16 xl:gap-0 2xl:gap-16">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 md:gap-14 lg:gap-6">
         {/* Section intro */}
         <div className="flex flex-col gap-2">
           <h2
@@ -97,14 +97,14 @@ export default function CoreOverview() {
         {/* 3-column card grid */}
         <div
           ref={cardsRef}
-          className="grid grid-cols-1 gap-8 lg:grid-cols-3 lg:grid-rows-[auto_auto_auto_auto_auto] md:gap-6 lg:gap-x-8 lg:gap-y-3 space-y-20 lg:space-y-0"
+          className="grid grid-cols-1 gap-8 lg:grid-cols-3 lg:grid-rows-[auto_auto_auto_auto_auto] md:gap-6 lg:gap-x-12 xl:gap-x-16 lg:gap-y-3 space-y-12 md:space-y-16 lg:space-y-0"
         >
           {/* Story Card */}
           <article
-            className={`flex flex-col md:flex-row lg:grid lg:grid-rows-subgrid lg:row-span-5 gap-6 p-6 lg:p-8 transition-colors duration-1400`}
+            className={`flex flex-col md:flex-row lg:grid lg:grid-rows-subgrid lg:row-span-5 gap-6 md:py-6 lg:py-8 transition-colors duration-1400`}
           >
             {/* Model container for Story */}
-            <div className="w-full md:w-1/2 lg:w-full h-72 lg:h-96 order-0 md:order-2 lg:order-0">
+            <div className="w-full md:w-1/2 lg:w-full h-72 lg:h-88 order-0 md:order-2 lg:order-0">
               {/* The cutaway cube (was the 3D sketch model) */}
               <button
                 type="button"
@@ -120,7 +120,7 @@ export default function CoreOverview() {
             <div className="flex flex-col gap-3 w-full md:w-1/2 lg:contents">
               <SplitText
                 text="Story"
-                className={`font-clash-display text-2xl font-semibold md:text-3xl text-left transition-colors duration-1400 text-foreground`}
+                className={`font-clash-display text-2xl font-semibold md:text-3xl text-left! lg:text-center! transition-colors duration-1400 text-foreground`}
                 textAlign="center"
                 delay={50}
                 duration={1.25}
@@ -145,13 +145,13 @@ export default function CoreOverview() {
 
               <div className="flex w-full flex-col gap-2">
                 <p
-                  className={`font-satoshi text-left text-sm font-bold md:text-lg transition-colors duration-1400 text-muted-foreground`}
+                  className={`font-satoshi text-left text-base font-bold md:text-lg transition-colors duration-1400 text-muted-foreground`}
                 >
                   A brand that knows what it is, and what it isn't.
                 </p>
                 <SplitText
                   text="The story you tell about your business is the business. If your message is unclear, your value gets missed. We help founders articulate what they do, why it matters, and how to communicate it in a way that builds trust. From brand positioning to investor-facing narrative, we shape the story that helps your business resonate."
-                  className={`font-satoshi text-sm leading-relaxed md:text-lg transition-colors duration-1400 text-muted-foreground`}
+                  className={`font-satoshi text-base leading-relaxed md:text-lg transition-colors duration-1400 text-muted-foreground`}
                   textAlign="left"
                   delay={20}
                   duration={1}
@@ -164,7 +164,7 @@ export default function CoreOverview() {
               </div>
 
               <ul
-                className={`feature-list font-satoshi text-sm leading-relaxed list-disc md:text-lg transition-colors duration-1400 text-muted-foreground`}
+                className={`feature-list font-satoshi text-base leading-relaxed list-disc md:text-lg transition-colors duration-1400 text-muted-foreground`}
               >
                 <li className="list-none font-bold text-left">Services:</li>
                 <li className="ml-5 text-left">
@@ -187,10 +187,10 @@ export default function CoreOverview() {
 
           {/* Space Card */}
           <article
-            className={`flex flex-col md:flex-row lg:grid lg:grid-rows-subgrid lg:row-span-5 gap-6 p-6 lg:p-8 transition-colors duration-1400`}
+            className={`flex flex-col md:flex-row lg:grid lg:grid-rows-subgrid lg:row-span-5 gap-6 md:py-6 lg:py-8 transition-colors duration-1400`}
           >
             {/* Model container for Space */}
-            <div className="w-full md:w-1/2 lg:w-full h-72 lg:h-96 ">
+            <div className="w-full md:w-1/2 lg:w-full h-72 lg:h-88 ">
               {/* The cutaway cube (was the 3D sketch model) */}
               <button
                 type="button"
@@ -206,7 +206,7 @@ export default function CoreOverview() {
             <div className="flex flex-col gap-3 w-full md:w-1/2 lg:contents">
               <SplitText
                 text="Space"
-                className={`font-clash-display text-2xl font-semibold md:text-3xl text-left transition-colors duration-1400 text-foreground`}
+                className={`font-clash-display text-2xl font-semibold md:text-3xl text-left! lg:text-center! transition-colors duration-1400 text-foreground`}
                 textAlign="center"
                 delay={50}
                 duration={1.25}
@@ -231,13 +231,13 @@ export default function CoreOverview() {
 
               <div className="flex w-full flex-col gap-2">
                 <p
-                  className={`font-satoshi text-left text-sm font-bold md:text-lg transition-colors duration-1400 text-muted-foreground`}
+                  className={`font-satoshi text-left text-base font-bold md:text-lg transition-colors duration-1400 text-muted-foreground`}
                 >
                   A space that knows what it's for.
                 </p>
                 <SplitText
                   text="Your environment shapes everything. The spaces surrounding your business, physical, digital, and experiential, all influence how people perceive your brand, trust your work, and engage with what you offer. We help bring intentionality to those environments so they reflect the level of what you're building."
-                  className={`font-satoshi text-sm text-justify leading-relaxed md:text-lg transition-colors duration-1400 text-muted-foreground`}
+                  className={`font-satoshi text-base leading-relaxed md:text-lg transition-colors duration-1400 text-muted-foreground`}
                   textAlign="left"
                   delay={20}
                   duration={1}
@@ -250,7 +250,7 @@ export default function CoreOverview() {
               </div>
 
               <ul
-                className={`feature-list font-satoshi text-sm leading-relaxed list-disc md:text-lg transition-colors duration-1400 text-muted-foreground`}
+                className={`feature-list font-satoshi text-base leading-relaxed list-disc md:text-lg transition-colors duration-1400 text-muted-foreground`}
               >
                 <li className="list-none font-bold text-left">Services:</li>
                 <li className="ml-5 text-left">
@@ -270,10 +270,10 @@ export default function CoreOverview() {
 
           {/* System Card */}
           <article
-            className={`flex flex-col md:flex-row lg:grid lg:grid-rows-subgrid lg:row-span-5 gap-6 p-6 lg:p-8 transition-colors duration-1400 overflow-hidden`}
+            className={`flex flex-col md:flex-row lg:grid lg:grid-rows-subgrid lg:row-span-5 gap-6 md:py-6 lg:py-8 transition-colors duration-1400 overflow-hidden`}
           >
             {/* Model container for System */}
-            <div className="w-full md:w-1/2 lg:w-full h-72 lg:h-96 ">
+            <div className="w-full md:w-1/2 lg:w-full h-72 lg:h-88 ">
               {/* The cutaway cube (was the 3D sketch model) */}
               <button
                 type="button"
@@ -289,7 +289,7 @@ export default function CoreOverview() {
             <div className="flex flex-col gap-3 w-full md:w-1/2 lg:contents">
               <SplitText
                 text="System"
-                className={`font-clash-display text-2xl font-semibold md:text-3xl text-left transition-colors duration-1400 text-foreground`}
+                className={`font-clash-display text-2xl font-semibold md:text-3xl text-left! lg:text-center! transition-colors duration-1400 text-foreground`}
                 textAlign="center"
                 delay={50}
                 duration={1.25}
@@ -314,13 +314,13 @@ export default function CoreOverview() {
 
               <div className="flex w-full flex-col gap-2">
                 <p
-                  className={`font-satoshi text-left text-sm font-bold md:text-lg transition-colors duration-1400 text-muted-foreground`}
+                  className={`font-satoshi text-left text-base font-bold md:text-lg transition-colors duration-1400 text-muted-foreground`}
                 >
                   A business that knows what to do without you.
                 </p>
                 <SplitText
                   text="A strong voice can create attention but systems create persistent momentum. We build operations that support growth, reduce friction, and create a more functional business behind the scenes. This is where strategy becomes execution."
-                  className={`font-satoshi text-sm leading-relaxed md:text-lg transition-colors duration-1400 text-muted-foreground`}
+                  className={`font-satoshi text-base leading-relaxed md:text-lg transition-colors duration-1400 text-muted-foreground`}
                   textAlign="left"
                   delay={20}
                   duration={1}
@@ -333,7 +333,7 @@ export default function CoreOverview() {
               </div>
 
               <ul
-                className={`feature-list font-satoshi text-sm leading-relaxed list-disc md:text-lg transition-colors duration-1400 text-muted-foreground`}
+                className={`feature-list font-satoshi text-base leading-relaxed list-disc md:text-lg transition-colors duration-1400 text-muted-foreground`}
               >
                 <li className="list-none font-bold text-left">Services:</li>
                 <li className="ml-5 text-left">

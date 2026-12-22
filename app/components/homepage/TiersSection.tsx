@@ -79,8 +79,8 @@ function Stack({ kind }: { kind: Tier["stack"] }) {
 /** How We Work on Home: the three tiers drawn on one ruler of days. */
 export default function TiersSection() {
   return (
-    <section className="relative w-full px-6 py-28 md:px-12 lg:px-16">
-      <div className="ccg2 mx-auto w-full max-w-6xl">
+    <section className="relative w-full px-6 py-16 md:px-12 md:py-28 lg:px-16">
+      <div className="ccg2 mx-auto w-full max-w-7xl">
         <h2 className="sh">Interdisciplinary by design.</h2>
         <p className="opt">How long do you want to work with us?</p>
         <div className="ruler">

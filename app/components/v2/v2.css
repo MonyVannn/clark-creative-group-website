@@ -161,7 +161,8 @@
 .ccg2 .dd{opacity:1;transform:none;min-height:0;margin-top:2px;align-self:start;max-width:none;font-size:14px}
 .ccg2 .cases{grid-template-columns:1fr}
 }
-@container (max-width:860px){
+/* 940, not 860: at 1024 the chart now gets a wider box, and its longest note needs about 940 to stay inside the frame */
+@container (max-width:940px){
 .ccg2 .ruler{--info:0px;--gap:0px}
 .ccg2 .tier{grid-template-columns:1fr;gap:0}
 .ccg2 .tier h3{padding-top:16px}

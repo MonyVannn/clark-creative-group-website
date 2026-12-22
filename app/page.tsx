@@ -34,7 +34,7 @@ export default function Home() {
       <div className="relative min-h-screen overflow-x-clip">
         {/* Grid area - white visible outside via parent padding */}
 
-        <div className="relative z-10  lg:px-16">
+        <div className="relative z-10">
           <WelcomeHero />
           <IntroLeadIn />
           <CoreOverview />
