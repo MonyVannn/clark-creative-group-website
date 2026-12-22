@@ -107,6 +107,9 @@ export default function CopyReveal({
         return tl;
       };
 
+      const timelines: gsap.core.Timeline[] = [];
+      const triggers: ScrollTrigger[] = [];
+
       if (animateOnScroll) {
         blocksRef.current.forEach((block, index) => {
           const tl = createBlockRevealAnimation(
@@ -115,20 +118,25 @@ export default function CopyReveal({
             index,
           );
           tl.pause();
-          ScrollTrigger.create({
-            trigger: el,
-            start: "top 90%",
-            once: true,
-            onEnter: () => tl.play(),
-          });
+          timelines.push(tl);
+          triggers.push(
+            ScrollTrigger.create({
+              trigger: el,
+              start: "top 90%",
+              once: true,
+              onEnter: () => tl.play(),
+            }),
+          );
         });
       } else {
         blocksRef.current.forEach((block, index) => {
-          createBlockRevealAnimation(block, linesRef.current[index], index);
+          timelines.push(
+            createBlockRevealAnimation(block, linesRef.current[index], index),
+          );
         });
       }
 
-      return () => {
+      const putPlainTextBack = () => {
         const wrappers = el.querySelectorAll(".block-line-wrapper");
         wrappers.forEach((wrapper) => {
           const line = wrapper.firstElementChild;
@@ -138,6 +146,27 @@ export default function CopyReveal({
           wrapper.remove();
         });
         splitRef.current?.revert();
+      };
+
+      // The split lines are fixed-width boxes. When the window gets narrower or a tablet turns,
+      // they no longer fit and the text is cut off at the edges. On a change of width, put the
+      // plain text back so it wraps by itself. (Phones fire "resize" when the address bar hides;
+      // the width is the same then, so nothing happens.)
+      let lastWidth = window.innerWidth;
+      let undone = false;
+      const onResize = () => {
+        if (undone || window.innerWidth === lastWidth) return;
+        lastWidth = window.innerWidth;
+        undone = true;
+        triggers.forEach((t) => t.kill());
+        timelines.forEach((t) => t.kill());
+        putPlainTextBack();
+      };
+      window.addEventListener("resize", onResize);
+
+      return () => {
+        window.removeEventListener("resize", onResize);
+        if (!undone) putPlainTextBack();
       };
     },
     {
