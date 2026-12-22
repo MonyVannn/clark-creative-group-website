@@ -1,0 +1,95 @@
+/* Services (Dec 22, 2026): the statement on top, the three discipline cards, the close.
+   Each piece sits inside a .ccg2 box (a size container, see v2/v2.css), so widths below are
+   measured against that box (cqi, @container), not the window.
+   Colours come from the site tokens only, so a second palette re-colours all of it. */
+
+.svc-top,.svc,.svc-close{
+ --hair:color-mix(in srgb,var(--foreground) 18%,transparent);
+ --soft:color-mix(in srgb,var(--foreground) 70%,transparent);
+ /* gold as words and thin lines: a deeper gold on the light palette (see globals.css) */
+ --goldw:var(--accent-text,var(--accent))}
+
+/* ---------- the top: one statement, one button ---------- */
+.svc-top{position:relative}
+.svc-top .svc-hatch{position:absolute;right:-30px;top:-96px;width:250px;height:250px;opacity:.2;transform:rotate(18deg);pointer-events:none}
+.svc-top .svc-eye{position:relative;font:500 13px/1.5 var(--st);letter-spacing:.14em;text-transform:uppercase;color:var(--goldw);margin:0 0 16px}
+.svc-top .svc-toprow{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.svc-top h1{font:500 clamp(26px,3.3cqi,44px)/1.14 var(--cd);letter-spacing:-.012em;max-width:27ch;text-wrap:balance;margin:0}
+.svc-top h1 span{color:color-mix(in srgb,var(--foreground) 60%,transparent)}
+.svc-top .svc-cta{flex:none;display:inline-block;padding:16px 30px;background:var(--accent);color:var(--accent-foreground);
+ font:700 14px/1 var(--st);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:opacity .3s}
+.svc-top .svc-cta:hover{opacity:.82}
+
+/* ---------- the three cards ---------- */
+/* One unit is the width of a closed card; the open card is 2.8 units (its head, then 1.8 units of detail). */
+.svc{--u:calc((100cqi - 2px) / 4.8);display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--hair);background:var(--background);
+ transition:grid-template-columns .7s cubic-bezier(.3,.7,.15,1)}
+.svc[data-active="0"]{grid-template-columns:2.8fr 1fr 1fr}
+.svc[data-active="1"]{grid-template-columns:1fr 2.8fr 1fr}
+.svc[data-active="2"]{grid-template-columns:1fr 1fr 2.8fr}
+/* Every card is laid out at its open width and clipped when closed, so no text re-wraps while a card opens
+   and the row is as tall as the fullest of the three. */
+.svc-card{position:relative;min-width:0;overflow:hidden;display:grid;grid-template-columns:var(--u) calc(var(--u) * 1.8);
+ border-left:1px solid var(--hair);background:var(--background);scroll-margin-top:110px;transition:background .5s}
+.svc-card:first-child{border-left:0}
+.svc-card.on{background:color-mix(in srgb,var(--foreground) 3.5%,var(--background))}
+.svc-card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--goldw);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.3,.7,.15,1)}
+.svc-card.on::before{transform:scaleX(1)}
+.svc-head{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;min-height:500px;padding:38px 30px 30px}
+.svc-card.on .svc-head{cursor:default}
+.svc-head:focus-visible{outline:1px solid var(--accent);outline-offset:-6px}
+/* The name leads; the cube sits at the foot of the card with room above it for the block to lift. */
+.svc-cube{display:block;order:3;margin:auto 0 0 -16px;padding-top:84px}
+.svc-cube .cube{width:min(190px,86%)!important;--px:190!important}
+.svc-name{display:block;font:500 clamp(30px,3cqi,40px)/1 var(--cd);letter-spacing:-.01em}
+.svc-line{display:block;font:400 16px/1.45 var(--st);color:var(--soft);margin-top:10px;max-width:22ch;min-height:2.9em}
+.svc-more{opacity:0;transform:translateX(16px);transition:opacity .3s,transform .5s}
+.svc-card.on .svc-more{opacity:1;transform:none;transition:opacity .5s .22s,transform .65s cubic-bezier(.3,.7,.15,1) .16s}
+.svc-in{padding:38px 38px 30px 10px}
+.svc-promise{font:500 20px/1.25 var(--cd);color:var(--goldw);margin:0 0 14px}
+.svc-body{font:400 17px/1.6 var(--st);color:color-mix(in srgb,var(--foreground) 90%,transparent);margin:0 0 14px}
+.svc-link{margin:0 0 14px;font:400 16px/1.5 var(--st)}
+.svc-link a{color:var(--goldw);text-decoration:none;border-bottom:1px solid var(--goldw);padding-bottom:1px;transition:opacity .2s}
+.svc-link a:hover{opacity:.8}
+.svc-list{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--hair)}
+.svc-list li{border-bottom:1px solid var(--hair)}
+.svc-list button,.svc-plain{all:unset;box-sizing:border-box;display:block;width:100%;padding:11px 0;font:500 16px/1.35 var(--st);transition:color .2s,padding .2s}
+.svc-list button{cursor:pointer}
+.svc-list li.shown button{color:var(--goldw);padding-left:8px}
+.svc-list button:focus-visible{outline:1px solid var(--accent);outline-offset:-1px}
+.svc-mean{display:grid;grid-template-rows:0fr;opacity:0;margin:0;padding:0 0 0 8px;font:400 14.5px/1.45 var(--st);color:var(--muted-foreground);
+ transition:grid-template-rows .3s,opacity .3s,padding .3s}
+.svc-mean span{overflow:hidden;min-height:0}
+.svc-list li.shown .svc-mean{grid-template-rows:1fr;opacity:1;padding-bottom:11px}
+
+/* ---------- the close ---------- */
+.svc-close{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(24px,4cqi,56px);align-items:start;border-top:1px solid var(--hair);padding-top:34px}
+.svc-close h2{font:500 clamp(26px,3cqi,40px)/1.05 var(--cd);letter-spacing:-.012em;margin:0}
+.svc-close p{font:400 clamp(17px,1.6cqi,20px)/1.6 var(--st);color:color-mix(in srgb,var(--foreground) 88%,transparent);max-width:56ch;margin:0}
+
+/* ---------- narrow boxes: the cards stack and open downward ---------- */
+@container (max-width:999px){
+.svc{display:block;border:0;border-bottom:1px solid var(--hair);background:none}
+.svc-card{display:block;border-left:0;border-top:1px solid var(--hair);background:none}
+.svc-card.on{background:none}
+.svc-head{display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:16px;align-items:center;width:100%;min-height:0;padding:20px 0}
+.svc-card.on .svc-head{cursor:pointer}
+.svc-cube{grid-row:1 / span 2;order:0;margin:0 0 0 -8px;padding-top:0}
+.svc-cube .cube{width:92px!important;--px:92!important}
+.svc-name{align-self:end;margin-top:0;font-size:28px}
+.svc-line{align-self:start;margin-top:4px;max-width:none;min-height:0}
+.svc-more{display:grid;grid-template-rows:0fr;transform:none;transition:grid-template-rows .55s cubic-bezier(.3,.7,.15,1),opacity .35s}
+.svc-card.on .svc-more{grid-template-rows:1fr;transform:none;transition:grid-template-rows .55s cubic-bezier(.3,.7,.15,1),opacity .45s .12s}
+.svc-in{overflow:hidden;min-height:0;padding:0}
+.svc-promise{margin-top:6px}
+.svc-list{margin-bottom:26px;border-bottom:0}
+.svc-list li:last-child{border-bottom:0}
+}
+@container (max-width:720px){
+.svc-top .svc-toprow{flex-direction:column;align-items:flex-start;gap:26px}
+.svc-top .svc-hatch{width:170px;height:170px;right:-50px;top:-70px}
+.svc-close{grid-template-columns:1fr;gap:14px}
+}
+@media (prefers-reduced-motion:reduce){
+.svc,.svc-card,.svc-card::before,.svc-more,.svc-mean,.svc-list button{transition:none!important}
+}
