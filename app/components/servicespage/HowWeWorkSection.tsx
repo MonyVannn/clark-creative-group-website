@@ -16,7 +16,7 @@ export default function HowWeWorkSection() {
     <section
       ref={sectionRef}
       data-color={theme.accentForeground}
-      className="relative py-10 max-w-7xl mx-auto lg:py-18 flex flex-col justify-center"
+      className="relative pt-4 pb-20 max-w-7xl mx-auto md:pb-28 lg:pt-8 flex flex-col justify-center"
     >
       <motion.div
         animate={{ y: [0, -20, 0] }}
@@ -52,7 +52,7 @@ const GridCards = () => {
 
   return (
     <div
-      className={`w-full mt-16 px-4 md:px-0 transition-colors duration-1000 ${textColor}`}
+      className={`w-full mt-10 md:mt-16 transition-colors duration-1000 ${textColor}`}
     >
       <div
         className={`grid grid-cols-1 divide-y ${divideColor} border ${borderColor} md:grid-cols-3 md:divide-x md:divide-y-0 transition-colors duration-1000`}
