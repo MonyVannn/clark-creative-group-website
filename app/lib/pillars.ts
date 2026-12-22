@@ -74,3 +74,26 @@ export const PILLARS: Pillar[] = [
     ],
   },
 ];
+
+/**
+ * The paragraph for each discipline on the Services page (Roger, Dec 21, 2026).
+ * Home's pillar cards keep the v10 paragraphs in PILLARS above.
+ */
+export const SERVICES_BODY: Record<PillarId, { body: string[]; link?: { text: string; href: string } }> = {
+  story: {
+    body: [
+      "We help businesses find the language and visual identity that best express their work. That can take the form of a brand, a website, a film, or an experience that brings people together.",
+    ],
+  },
+  space: {
+    body: [
+      "We design places around the people who will use them. Our work includes architectural concepts, site planning, interiors, and the experiences that unfold within them.",
+    ],
+  },
+  system: {
+    body: [
+      "We design and build the tools that support day-to-day operations. Our work ranges from connected workflows and client management systems to custom software developed for a particular business.",
+    ],
+    link: { text: "Explore our systems practice at CCG Automation", href: "https://ccg-automation.com" },
+  },
+};

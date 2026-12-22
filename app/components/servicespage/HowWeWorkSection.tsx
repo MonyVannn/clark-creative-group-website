@@ -36,7 +36,7 @@ export default function HowWeWorkSection() {
           splitType="lines"
           textAlign="left"
           className={`font-satoshi text-lg md:text-xl leading-relaxed ${mutedTextColor} ${transition}`}
-          text="Our work is intentionally interdisciplinary. We look at the full picture of what you're building and identify where clarity, refinement, and structure will create the most leverage."
+          text="We start by understanding what you're building, what already exists, and where you need help. From there, we agree on the scope of the work and who needs to be involved."
         />
       </div>
 

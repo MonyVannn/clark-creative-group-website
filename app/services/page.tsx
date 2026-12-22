@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     images: [SHARE_IMAGE],
     title: "Services | Clark Creative Group",
     description:
-      "Brand design, business systems, and strategy treated as one high-performance engine for founders.",
+      "Our work runs across three disciplines: story, space, and system. You can engage us for one or bring us in where they overlap.",
     url: "/services",
   },
 };

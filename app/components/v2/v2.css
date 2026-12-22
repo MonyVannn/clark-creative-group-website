@@ -175,3 +175,25 @@
 .ccg2 .tier:last-of-type .trk{padding-top:22px}
 }
 @media (prefers-reduced-motion:reduce){.cube *,.ccg2 .dd,.ccg2 .door::before{transition:none!important;animation:none!important}}
+
+/* Selected work (Dec 21): three quiet rows; the small cubes are open and gold for the pillars we did */
+.ccg2 .works{margin-top:40px;border-top:1px solid rgba(246,248,255,.5)}
+.ccg2 .work{display:grid;grid-template-columns:200px minmax(0,1fr) 230px;gap:clamp(24px,4cqi,56px);align-items:start;padding:34px 0;border-bottom:1px solid rgba(246,248,255,.16)}
+.ccg2 .wk-logo{height:56px;display:flex;align-items:center;margin-bottom:12px}
+.ccg2 .wk-logo img{display:block}
+.ccg2 .wk-id h3{font:500 22px/1.15 var(--cd);margin:0}
+.ccg2 .wk-with{font:400 13px/1.4 var(--st);color:rgba(246,248,255,.62);margin:6px 0 0}
+.ccg2 .wk-marks{list-style:none;display:flex;gap:22px;margin:0 0 16px;padding:18px 0 0}
+.ccg2 .wk-marks li{display:flex;flex-direction:column;align-items:center;gap:7px;font:500 11px/1 var(--st);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.ccg2 .wk-marks li.off{color:rgba(246,248,255,.38)}
+.ccg2 .wk-marks li.off .cube{opacity:.38}
+.ccg2 .wk-text{font:400 17px/1.6 var(--st);color:rgba(246,248,255,.86);margin:0;max-width:60ch}
+.ccg2 .wk-thumb{margin:6px 0 0}
+.ccg2 .wk-thumb img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border:1px solid rgba(246,248,255,.16)}
+@container (max-width:820px){
+ .ccg2 .work{grid-template-columns:1fr;gap:18px;padding:28px 0}
+ .ccg2 .wk-id{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+ .ccg2 .wk-logo{height:auto;margin:0;flex-basis:100%}
+ .ccg2 .wk-with{margin:0}
+ .ccg2 .wk-thumb{max-width:260px;margin:0}
+}

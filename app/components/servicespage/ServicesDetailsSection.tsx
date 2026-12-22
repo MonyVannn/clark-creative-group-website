@@ -6,7 +6,7 @@ import ShuffleCards from "./ShuffleCards";
 import SquareSketch from "../ui/SquareSketch";
 import SplitText from "../ui/SplitText";
 import RotationLine from "../ui/RotationLine";
-import { PILLARS, SHOW_MEANINGS, type PillarId } from "@/app/lib/pillars";
+import { PILLARS, SERVICES_BODY, SHOW_MEANINGS, type PillarId } from "@/app/lib/pillars";
 
 const easeOutSnappy = [0.22, 1, 0.36, 1] as const;
 const easeInQuick = [0.4, 0, 1, 1] as const;
@@ -54,6 +54,7 @@ export default function ServicesDetailsSection() {
   }, []);
 
   const activeService = PILLARS[activeIndex] || PILLARS[0];
+  const activeCopy = SERVICES_BODY[activeService.id];
 
   const textColor = "text-foreground";
   const transition = "transition-colors duration-1000";
@@ -117,17 +118,32 @@ export default function ServicesDetailsSection() {
                   >
                     {activeService.promise}
                   </motion.p>
-                  {activeService.body.map((para, idx) => (
+                  {activeCopy.body.map((para, idx) => (
                     <motion.p
                       key={`${activeService.id}-body-${idx}`}
                       variants={copyItem}
                       className={`w-full text-left text-sm md:text-lg leading-relaxed tracking-normal ${
-                        idx === activeService.body.length - 1 ? "mb-8" : "mb-4"
+                        idx === activeCopy.body.length - 1 && !activeCopy.link ? "mb-8" : "mb-4"
                       }`}
                     >
                       {para}
                     </motion.p>
                   ))}
+                  {activeCopy.link && (
+                    <motion.p
+                      variants={copyItem}
+                      className="mb-8 w-full text-left text-sm md:text-lg tracking-normal"
+                    >
+                      <a
+                        href={activeCopy.link.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="border-b border-accent pb-0.5 text-accent transition-opacity hover:opacity-80"
+                      >
+                        {activeCopy.link.text} <span aria-hidden="true">↗</span>
+                      </a>
+                    </motion.p>
+                  )}
                   <ul className="w-full border-t border-border/20 text-left tracking-normal">
                     {activeService.services.map((service) => {
                       const open = SHOW_MEANINGS && openService === service.name;

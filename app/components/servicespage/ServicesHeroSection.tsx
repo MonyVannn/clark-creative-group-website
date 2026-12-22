@@ -77,15 +77,14 @@ export default function ServicesHeroSection() {
       <div className="relative z-10 flex flex-col items-end justify-center">
         <h1 className="font-clash-display text-center md:text-left text-5xl md:text-7xl lg:text-6xl xl:text-8xl font-semibold text-foreground max-w-3xl lg:max-w-4xl tracking-tight">
           <AnimatedCopy as="span" className="block">
-            Explore Our Service Offerings.
+            Story, space, and system.
           </AnimatedCopy>
         </h1>
 
         <div className="font-satoshi text-center md:text-right font-medium uppercase text-foreground text-sm md:text-base leading-relaxed tracking-wider space-y-6 max-w-sm md:max-w-lg lg:max-w-2xl xl:max-w-2xl mt-20 md:mt-40 mb-12">
           <AnimatedCopy as="span" className="block">
-            We bridge the gap between how you look and how you operate by
-            designing your brand, systems, and strategy as one fluid,
-            high-performance engine.
+            Our work runs across three disciplines. You can engage us for one
+            or bring us in where they overlap.
           </AnimatedCopy>
         </div>
 

@@ -6,7 +6,7 @@ export type CubeKind = "story" | "space" | "system" | "trio";
 type CubeProps = {
   kind: CubeKind;
   /** Rendered width in pixels. Must be a size scripts/build-cubes.py draws (see SIZES there). */
-  px: 230 | 132;
+  px: 230 | 132 | 48;
   /** Draws itself in once when it scrolls into view (V2Motion does the timing). */
   entrance?: boolean;
   className?: string;

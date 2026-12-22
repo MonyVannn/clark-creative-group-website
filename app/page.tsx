@@ -7,7 +7,7 @@ import TargetAudienceSection from "./components/homepage/TargetAudienceSection";
 import CoreOverview from "./components/homepage/CoreOverview";
 import WholePictureSection from "./components/homepage/WholePictureSection";
 import TiersSection from "./components/homepage/TiersSection";
-import CaseCards from "./components/homepage/CaseCards";
+import SelectedWork from "./components/homepage/SelectedWork";
 import V2Motion from "./components/v2/V2Motion";
 import Footer from "./components/footer/Footer";
 import Line from "./components/ui/Line";
@@ -40,7 +40,7 @@ export default function Home() {
           <CoreOverview />
           <WholePictureSection />
           <TiersSection />
-          <CaseCards />
+          <SelectedWork />
         </div>
         <TargetAudienceSection />
       </div>

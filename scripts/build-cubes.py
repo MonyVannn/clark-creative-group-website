@@ -105,7 +105,7 @@ def cube(kind, px, extra=""):
 
 
 # kind -> the pixel widths it is used at on the site
-SIZES = {"story": (230, 132), "space": (230, 132), "system": (230, 132), "trio": (132,)}
+SIZES = {"story": (230, 132, 48), "space": (230, 132, 48), "system": (230, 132, 48), "trio": (132,)}   # 48: the small marks in Selected work
 
 def inner(kind, px):
     if kind == "trio":

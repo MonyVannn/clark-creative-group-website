@@ -2,11 +2,12 @@ import type { CSSProperties } from "react";
 import Cube, { type CubeKind } from "../v2/Cube";
 import TransitionLink from "../v2/TransitionLink";
 
+// Door lines: Roger, Dec 21, 2026 (the v10 lines stay on the pillar cards lower down).
 const DOORS: { kind: CubeKind; name: string; line: string; href: string }[] = [
-  { kind: "story", name: "Story", line: "Narrative, identity, and messaging that resonates.", href: "/services#story" },
-  { kind: "space", name: "Space", line: "Your brand’s environments and experiences.", href: "/services#space" },
-  { kind: "system", name: "System", line: "Operational infrastructure for persistent momentum.", href: "/services#system" },
-  { kind: "trio", name: "All three", line: "Designed together, by a single team.", href: "/services" },
+  { kind: "story", name: "Story", line: "How you express who you are and what you do.", href: "/services#story" },
+  { kind: "space", name: "Space", line: "The places and experiences you create.", href: "/services#space" },
+  { kind: "system", name: "System", line: "The tools and processes behind your work.", href: "/services#system" },
+  { kind: "trio", name: "All three", line: "A shared direction across your business.", href: "/services" },
 ];
 
 /**
