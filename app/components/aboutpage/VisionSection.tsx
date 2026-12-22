@@ -16,7 +16,7 @@ export default function VisionSection() {
     <section
       ref={sectionRef}
       data-color={theme.accentForeground}
-      className="relative py-32 max-w-7xl mx-auto lg:py-48 flex flex-col justify-center "
+      className="relative py-20 md:py-32 max-w-7xl mx-auto lg:py-40 flex flex-col justify-center "
     >
       <motion.div
         animate={{ y: [0, -20, 0] }}
@@ -52,7 +52,7 @@ const GridCards = () => {
 
   return (
     <div
-      className={`w-full mt-16 px-4 md:px-0 transition-colors duration-1000 ${textColor}`}
+      className={`w-full mt-10 md:mt-16 transition-colors duration-1000 ${textColor}`}
     >
       <div
         className={`grid grid-cols-1 divide-y ${divideColor} border ${borderColor} md:grid-cols-2 md:divide-x md:divide-y-0 transition-colors duration-1000`}

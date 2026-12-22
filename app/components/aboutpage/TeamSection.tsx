@@ -52,9 +52,9 @@ export default function TeamSection() {
   return (
     <section
       id="team"
-      className={`relative w-full max-w-7xl mx-auto my-10 px-4 md:px-0 ${textColor} ${transition}`}
+      className={`relative w-full max-w-7xl mx-auto my-10 ${textColor} ${transition}`}
     >
-      <div className="pb-16 md:pb-24 max-w-3xl relative z-10">
+      <div className="pb-10 md:pb-16 max-w-3xl relative z-10">
         <SplitText
           tag="h2"
           splitType="words"
@@ -93,7 +93,7 @@ export default function TeamSection() {
             <div className="flex flex-col md:flex-row">
               {/* Left: Profile Square */}
               <div
-                className={`w-full md:w-[35%] lg:w-[30%] p-10 aspect-square border-b md:border-b-0 md:border-r shrink-0 ${borderColor} ${transition}`}
+                className={`w-full md:w-[35%] lg:w-[30%] p-8 md:p-10 aspect-[4/3] md:aspect-square border-b md:border-b-0 md:border-r shrink-0 ${borderColor} ${transition}`}
               >
                 <div className="relative w-full h-full min-h-0 flex items-center justify-center">
                   <motion.div
@@ -130,7 +130,7 @@ export default function TeamSection() {
               </div>
 
               {/* Right: Bio Header */}
-              <div className="w-full md:w-[65%] lg:w-[70%] flex flex-col justify-between p-8 lg:p-12 relative min-h-75">
+              <div className="w-full md:w-[65%] lg:w-[70%] flex flex-col justify-between p-6 md:p-8 lg:p-12 relative overflow-hidden md:min-h-75">
                 <RectangleSketch className="absolute opacity-50 rotate-90 w-100 h-100 top-0 -left-32" />
 
                 <div className="flex flex-col items-start w-full">
@@ -138,14 +138,14 @@ export default function TeamSection() {
                     tag="h2"
                     splitType="chars"
                     textAlign="left"
-                    className="font-clash-display text-5xl md:text-6xl lg:text-7xl font-medium tracking-tight mb-4 lg:mb-6"
+                    className="font-clash-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium tracking-tight mb-4 lg:mb-6"
                     text={member.name}
                   />
                   <SplitText
-                    tag="h2"
+                    tag="p"
                     splitType="words"
                     textAlign="left"
-                    className="font-mono font-medium text-sm lg:text-xl uppercase tracking-[0.2em] opacity-80"
+                    className="font-mono font-medium text-xs sm:text-sm xl:text-lg uppercase tracking-[0.14em] sm:tracking-[0.2em] text-balance opacity-80"
                     text={member.position}
                   />
                 </div>
@@ -155,7 +155,7 @@ export default function TeamSection() {
                   href={member.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className={`mt-12 md:mt-0 md:absolute md:bottom-0 md:right-0 px-8 py-4 lg:px-12 lg:py-6 font-mono text-sm font-semibold tracking-widest uppercase inline-block ${btnBg} ${btnText} ${btnHover} ${transition}`}
+                  className={`mt-8 md:mt-0 md:absolute md:bottom-0 md:right-0 px-8 py-4 lg:px-12 lg:py-6 font-mono text-sm font-semibold tracking-widest uppercase inline-block ${btnBg} ${btnText} ${btnHover} ${transition}`}
                 >
                   LINKEDIN
                 </a>
@@ -164,10 +164,10 @@ export default function TeamSection() {
 
             {/* Details Component */}
             <div
-              className={`flex flex-col md:flex-row border-t p-8 lg:p-12 ${borderColor} ${transition}`}
+              className={`flex flex-col md:flex-row border-t ${borderColor} ${transition}`}
             >
               {/* L-Arrow Anchor */}
-              <div className="w-full md:w-[35%] lg:w-[30%] mb-8 md:mb-0 flex justify-start items-start pt-2">
+              <div className="w-full md:w-[35%] lg:w-[30%] shrink-0 flex justify-start items-start px-6 pt-8 md:p-8 lg:p-12">
                 <svg
                   width="60"
                   height="60"
@@ -192,7 +192,7 @@ export default function TeamSection() {
               </div>
 
               {/* Typography Block */}
-              <div className="w-full  md:w-[65%] lg:w-[70%] font-satoshi text-sm text-justify md:text-xl leading-9 tracking-[0.05em] space-y-8 pr-0 lg:pr-12 opacity-90">
+              <div className="w-full md:w-[65%] lg:w-[70%] p-6 md:p-8 lg:p-12 lg:pr-24 font-satoshi text-base leading-7 tracking-[0.02em] md:text-xl md:leading-9 md:tracking-[0.05em] space-y-6 md:space-y-8 opacity-90">
                 <CopyReveal
                   as="div"
                   blockColor={theme.copyRevealBlock}

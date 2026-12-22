@@ -30,7 +30,7 @@ export const VisionStyleCard = ({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.8, ease: "easeOut", delay: index * 0.15 }}
-      className={`group relative flex h-[400px] flex-col justify-between overflow-hidden p-6 transition-colors duration-1000 ${hoverBg} md:h-80 md:p-9`}
+      className={`group relative flex min-h-52 flex-col justify-between gap-10 overflow-hidden p-6 transition-colors duration-1000 ${hoverBg} md:min-h-80 md:p-9`}
     >
       <h2 className="text-3xl font-clash-display font-medium leading-tight z-10">
         {label && (

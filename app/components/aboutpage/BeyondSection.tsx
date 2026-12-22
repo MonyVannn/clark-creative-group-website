@@ -16,7 +16,7 @@ const VENTURES = [
 /** About: the companies beside the studio (Roger, Dec 21, 2026). */
 export default function BeyondSection() {
   return (
-    <section className="relative mx-auto max-w-7xl pb-32 text-foreground lg:pb-48">
+    <section className="relative mx-auto max-w-7xl pb-20 text-foreground md:pb-32 lg:pb-40">
       <div className="max-w-3xl">
         <h2 className="mb-6 font-clash-display text-4xl font-medium tracking-tight md:text-5xl lg:text-6xl">
           Beyond the studio.
@@ -26,7 +26,7 @@ export default function BeyondSection() {
           our own.
         </p>
       </div>
-      <div className="mt-16 grid grid-cols-1 border border-neutral-700 md:grid-cols-2">
+      <div className="mt-10 grid grid-cols-1 md:mt-16 border border-neutral-700 md:grid-cols-2">
         {VENTURES.map((v, i) => (
           <div
             key={v.name}
