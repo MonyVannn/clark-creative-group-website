@@ -1,4 +1,5 @@
-import { SiInstagram, SiLinkedin, SiYoutube } from "react-icons/si";
+import { SiLinkedin } from "react-icons/si";
+import Image from "next/image";
 import React, {
   Dispatch,
   ReactNode,
@@ -36,8 +37,8 @@ const LinksOverlay = ({
   };
 
   return (
-    <nav className="fixed right-4 top-4 z-40 h-[calc(100vh-32px)] w-[calc(100%-32px)] overflow-hidden bg-background">
-      <Logo />
+    <nav className="fixed right-4 top-4 z-40 h-[calc(100dvh-32px)] w-[calc(100%-32px)] overflow-hidden bg-background">
+      <Logo onNavigate={handleNavigate} />
       <LinksContainer onNavigate={handleNavigate} />
       <FooterCTAs onNavigate={handleNavigate} />
     </nav>
@@ -50,7 +51,7 @@ const LinksContainer = ({
   onNavigate: (href: string) => void;
 }) => {
   return (
-    <motion.div className="space-y-4 p-12 pl-4 md:pl-20">
+    <motion.div className="space-y-4 px-2 pb-12 pt-24 md:px-8 md:pt-28">
       {LINKS.map((l, idx) => {
         return (
           <NavLink
@@ -106,22 +107,27 @@ const NavLink = ({
   );
 };
 
-const Logo = () => {
-  // Temp logo from https://logoipsum.com/
+const Logo = ({ onNavigate }: { onNavigate: (href: string) => void }) => {
+  // The real mark and name, sitting exactly where the header shows them,
+  // so the logo does not jump when the menu opens.
   return (
     <motion.a
-      initial={{ opacity: 0, y: -12 }}
+      initial={{ opacity: 0 }}
       animate={{
         opacity: 1,
-        y: 0,
         transition: { delay: 0.5, duration: 0.5, ease: "easeInOut" },
       }}
-      exit={{ opacity: 0, y: -12 }}
-      href="#"
-      className="grid h-20 w-20 place-content-center rounded-br-xl rounded-tl-xl bg-foreground transition-colors hover:bg-violet-50"
+      exit={{ opacity: 0 }}
+      href="/"
+      onClick={(e) => {
+        e.preventDefault();
+        onNavigate("/");
+      }}
+      className="absolute left-2 top-1 flex items-center gap-2 md:left-8"
     >
-      <span className="font-clash-display text-5xl font-black text-accent-foreground">
-        C
+      <Image src="/logo.png" alt="" width={32} height={32} />
+      <span className="font-clash-display text-2xl font-semibold tracking-wide text-foreground md:text-xl">
+        CLARK CREATIVE<span className="hidden md:inline"> GROUP</span>
       </span>
     </motion.a>
   );
@@ -191,7 +197,7 @@ const HamburgerButton = ({
 const FooterCTAs = ({ onNavigate }: { onNavigate: (href: string) => void }) => {
   return (
     <>
-      <div className="absolute bottom-6 left-6 flex gap-4 md:flex-col">
+      <div className="absolute bottom-7 left-2 flex gap-4 md:left-8 md:flex-col">
         {SOCIAL_CTAS.map((l, idx) => {
           return (
             <motion.a
@@ -228,9 +234,9 @@ const FooterCTAs = ({ onNavigate }: { onNavigate: (href: string) => void }) => {
         }}
         exit={{ opacity: 0, y: 8 }}
         onClick={() => onNavigate("/contact")}
-        className="cursor-pointer absolute bottom-2 right-2 flex items-center gap-2 rounded-full bg-foreground px-3 py-3 text-4xl uppercase text-accent-foreground transition-colors hover:bg-foreground/50 hover:text-accent-foreground md:bottom-4 md:right-4 md:px-6 md:text-2xl"
+        className="cursor-pointer absolute bottom-4 right-4 flex items-center gap-2 rounded-full bg-foreground px-5 py-3 text-lg uppercase text-accent-foreground transition-colors hover:bg-foreground/50 hover:text-accent-foreground md:px-6 md:text-2xl"
       >
-        <span className="hidden md:block">contact us</span> <FiArrowRight />
+        <span>contact us</span> <FiArrowRight />
       </motion.button>
     </>
   );
@@ -261,7 +267,7 @@ const SOCIAL_CTAS = [
 const UNDERLAY_VARIANTS = {
   open: {
     width: "calc(100% - 32px)",
-    height: "calc(100vh - 32px)",
+    height: "calc(100dvh - 32px)",
     transition: {
       type: "spring" as const,
       mass: 3,
