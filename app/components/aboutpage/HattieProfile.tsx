@@ -17,7 +17,7 @@ const HattieProfile = (props: React.SVGProps<SVGSVGElement>) => (
         <image
           width="100%"
           height="100%"
-          href="/hattie-2026.png"
+          href="/hattie-2026-colour.png"
           preserveAspectRatio="none"
         />
       </symbol>
