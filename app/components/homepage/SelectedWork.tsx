@@ -2,8 +2,8 @@ import Image from "next/image";
 import Cube, { type CubeKind } from "../v2/Cube";
 
 const PILLARS: { kind: Exclude<CubeKind, "trio">; name: string }[] = [
-  { kind: "story", name: "Story" },
   { kind: "space", name: "Space" },
+  { kind: "story", name: "Story" },
   { kind: "system", name: "System" },
 ];
 

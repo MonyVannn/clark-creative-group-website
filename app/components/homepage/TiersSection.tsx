@@ -81,8 +81,9 @@ export default function TiersSection() {
   return (
     <section className="relative w-full px-6 py-16 md:px-12 md:py-28 lg:px-16">
       <div className="ccg2 mx-auto w-full max-w-7xl">
-        <h2 className="sh">Interdisciplinary by design.</h2>
-        <p className="opt">How long do you want to work with us?</p>
+        {/* Heading and line: Roger, typed on the Figma page (read Dec 22, 2026) */}
+        <h2 className="sh">Build Paths</h2>
+        <p className="opt">Flexible options and solutions</p>
         <div className="ruler">
           <div className="axis" aria-hidden="true">
             <div className="tk">

@@ -71,6 +71,18 @@
 @media (hover:none){
 .ccg2 .dd{opacity:1;transform:none}
 }
+/* Dec 22: the quiet line over "Welcome.", a question on every door, and the walk into a cube */
+.ccg2 .wkick{font:500 13px/1.5 var(--st);letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--snow) 72%,transparent);margin:0 0 clamp(14px,2cqi,26px)!important}
+.ccg2 .da{display:block;font:400 16px/1.4 var(--st);margin-top:8px;max-width:22ch;min-height:2.8em;
+ color:color-mix(in srgb,var(--snow) calc(66% + var(--o,0) * 34%),transparent);transition:color .3s}
+.ccg2 .wsep{display:inline-block;width:1px;height:1.05em;margin:0 16px;vertical-align:-.16em;background:color-mix(in srgb,var(--snow) 30%,transparent)}
+.ccg2 .wfoot a.wsee::after{content:" \2193";color:var(--gold)}
+.ccg2.whero.going{z-index:80}
+.ccg2 .door.into{z-index:2}
+.ccg2 .door.into .cube{transform-origin:50% 60%;will-change:transform}
+.ccg2.going .wkick,.ccg2.going .hello,.ccg2.going .wq,.ccg2.going .wfoot,.ccg2.going .door:not(.into),.ccg2.going .door.into .dn,.ccg2.going .door.into .da,.ccg2.going .door.into::before{opacity:0;transition:opacity .28s}
+.ccg2 .wveil{position:fixed;inset:0;z-index:3;background:var(--background);opacity:0;pointer-events:none}
+.ccg2.going .wveil{opacity:1;transition:opacity 340ms ease 420ms}
 @media (prefers-reduced-motion:no-preference){
 .ccg2 .welcome.arm .door::before{transform:scaleX(0);transition:transform .9s cubic-bezier(.3,.6,.2,1) calc(var(--i,0) * 150ms),background .3s,opacity .3s}
 .ccg2 .welcome.arm.inview .door::before{transform:scaleX(1)}
@@ -159,6 +171,8 @@
 .ccg2 .door .cube{width:76px!important;--px:76!important;margin:0 0 0 -8px;grid-row:1 / span 2}
 .ccg2 .dn{font-size:22px;align-self:end}
 .ccg2 .dd{opacity:1;transform:none;min-height:0;margin-top:2px;align-self:start;max-width:none;font-size:14px}
+.ccg2 .da{min-height:0;margin-top:2px;align-self:start;max-width:none;font-size:15px}
+.ccg2 .wsep{display:block;width:0;height:6px;margin:0}
 .ccg2 .cases{grid-template-columns:1fr}
 }
 /* 940, not 860: at 1024 the chart now gets a wider box, and its longest note needs about 940 to stay inside the frame */

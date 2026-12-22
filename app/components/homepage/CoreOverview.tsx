@@ -99,6 +99,89 @@ export default function CoreOverview() {
           ref={cardsRef}
           className="grid grid-cols-1 gap-8 lg:grid-cols-3 lg:grid-rows-[auto_auto_auto_auto_auto] md:gap-6 lg:gap-x-12 xl:gap-x-16 lg:gap-y-3 space-y-12 md:space-y-16 lg:space-y-0"
         >
+          {/* Space Card */}
+          <article
+            className={`flex flex-col md:flex-row lg:grid lg:grid-rows-subgrid lg:row-span-5 gap-6 md:py-6 lg:py-8 transition-colors duration-1400`}
+          >
+            {/* Model container for Space */}
+            <div className="w-full md:w-1/2 lg:w-full h-72 lg:h-88 ">
+              {/* The cutaway cube (was the 3D sketch model) */}
+              <button
+                type="button"
+                className="pillar-cube opens cubebtn"
+                aria-pressed="false"
+                aria-label="Space: open the cube"
+                style={{ "--i": 1 } as CSSProperties}
+              >
+                <Cube kind="space" px={230} />
+              </button>
+            </div>
+
+            <div className="flex flex-col gap-3 w-full md:w-1/2 lg:contents">
+              <SplitText
+                text="Space"
+                className={`font-clash-display text-2xl font-semibold md:text-3xl text-left! lg:text-center! transition-colors duration-1400 text-foreground`}
+                textAlign="center"
+                delay={50}
+                duration={1.25}
+                ease="power3.out"
+                splitType="chars"
+                from={{ opacity: 0, y: 40 }}
+                to={{ opacity: 1, y: 0 }}
+                threshold={0.1}
+              />
+              {/* <SplitText
+                text="How your business communicates"
+                className={`font-clash-display text-lg font-medium md:text-xl text-left transition-colors duration-1400 text-foreground`}
+                textAlign="center"
+                delay={50}
+                duration={1.25}
+                ease="power3.out"
+                splitType="chars"
+                from={{ opacity: 0, y: 40 }}
+                to={{ opacity: 1, y: 0 }}
+                threshold={0.1}
+              /> */}
+
+              <div className="flex w-full flex-col gap-2">
+                <p
+                  className={`font-satoshi text-left text-base font-bold md:text-lg transition-colors duration-1400 text-muted-foreground`}
+                >
+                  A space that knows what it's for.
+                </p>
+                <SplitText
+                  text="Your environment shapes everything. The spaces surrounding your business, physical, digital, and experiential, all influence how people perceive your brand, trust your work, and engage with what you offer. We help bring intentionality to those environments so they reflect the level of what you're building."
+                  className={`font-satoshi text-base leading-relaxed md:text-lg transition-colors duration-1400 text-muted-foreground`}
+                  textAlign="left"
+                  delay={20}
+                  duration={1}
+                  ease="power3.out"
+                  splitType="lines"
+                  from={{ opacity: 0, y: 40 }}
+                  to={{ opacity: 1, y: 0 }}
+                  threshold={0.1}
+                />
+              </div>
+
+              <ul
+                className={`feature-list font-satoshi text-base leading-relaxed list-disc md:text-lg transition-colors duration-1400 text-muted-foreground`}
+              >
+                <li className="list-none font-bold text-left">Services:</li>
+                <li className="ml-5 text-left">
+                  Architectural Design and Consulting
+                </li>
+                <li className="ml-5 text-left">Spatial Brand Strategy</li>
+                <li className="ml-5 text-left">
+                  Workspace and Studio Design Direction
+                </li>
+                <li className="ml-5 text-left">Experience Concepting</li>
+                <li className="ml-5 text-left">
+                  Physical Experience Alignment
+                </li>
+              </ul>
+            </div>
+          </article>
+
           {/* Story Card */}
           <article
             className={`flex flex-col md:flex-row lg:grid lg:grid-rows-subgrid lg:row-span-5 gap-6 md:py-6 lg:py-8 transition-colors duration-1400`}
@@ -180,89 +263,6 @@ export default function CoreOverview() {
                 </li>
                 <li className="ml-5 text-left">
                   Content Strategy and Messaging Frameworks
-                </li>
-              </ul>
-            </div>
-          </article>
-
-          {/* Space Card */}
-          <article
-            className={`flex flex-col md:flex-row lg:grid lg:grid-rows-subgrid lg:row-span-5 gap-6 md:py-6 lg:py-8 transition-colors duration-1400`}
-          >
-            {/* Model container for Space */}
-            <div className="w-full md:w-1/2 lg:w-full h-72 lg:h-88 ">
-              {/* The cutaway cube (was the 3D sketch model) */}
-              <button
-                type="button"
-                className="pillar-cube opens cubebtn"
-                aria-pressed="false"
-                aria-label="Space: open the cube"
-                style={{ "--i": 1 } as CSSProperties}
-              >
-                <Cube kind="space" px={230} />
-              </button>
-            </div>
-
-            <div className="flex flex-col gap-3 w-full md:w-1/2 lg:contents">
-              <SplitText
-                text="Space"
-                className={`font-clash-display text-2xl font-semibold md:text-3xl text-left! lg:text-center! transition-colors duration-1400 text-foreground`}
-                textAlign="center"
-                delay={50}
-                duration={1.25}
-                ease="power3.out"
-                splitType="chars"
-                from={{ opacity: 0, y: 40 }}
-                to={{ opacity: 1, y: 0 }}
-                threshold={0.1}
-              />
-              {/* <SplitText
-                text="How your business communicates"
-                className={`font-clash-display text-lg font-medium md:text-xl text-left transition-colors duration-1400 text-foreground`}
-                textAlign="center"
-                delay={50}
-                duration={1.25}
-                ease="power3.out"
-                splitType="chars"
-                from={{ opacity: 0, y: 40 }}
-                to={{ opacity: 1, y: 0 }}
-                threshold={0.1}
-              /> */}
-
-              <div className="flex w-full flex-col gap-2">
-                <p
-                  className={`font-satoshi text-left text-base font-bold md:text-lg transition-colors duration-1400 text-muted-foreground`}
-                >
-                  A space that knows what it's for.
-                </p>
-                <SplitText
-                  text="Your environment shapes everything. The spaces surrounding your business, physical, digital, and experiential, all influence how people perceive your brand, trust your work, and engage with what you offer. We help bring intentionality to those environments so they reflect the level of what you're building."
-                  className={`font-satoshi text-base leading-relaxed md:text-lg transition-colors duration-1400 text-muted-foreground`}
-                  textAlign="left"
-                  delay={20}
-                  duration={1}
-                  ease="power3.out"
-                  splitType="lines"
-                  from={{ opacity: 0, y: 40 }}
-                  to={{ opacity: 1, y: 0 }}
-                  threshold={0.1}
-                />
-              </div>
-
-              <ul
-                className={`feature-list font-satoshi text-base leading-relaxed list-disc md:text-lg transition-colors duration-1400 text-muted-foreground`}
-              >
-                <li className="list-none font-bold text-left">Services:</li>
-                <li className="ml-5 text-left">
-                  Architectural Design and Consulting
-                </li>
-                <li className="ml-5 text-left">Spatial Brand Strategy</li>
-                <li className="ml-5 text-left">
-                  Workspace and Studio Design Direction
-                </li>
-                <li className="ml-5 text-left">Experience Concepting</li>
-                <li className="ml-5 text-left">
-                  Physical Experience Alignment
                 </li>
               </ul>
             </div>

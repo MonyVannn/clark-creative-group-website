@@ -107,7 +107,8 @@ export default function WholePictureSection() {
             ref={headlineRef}
             className={`font-clash-display max-w-4xl text-4xl font-semibold leading-tight md:text-5xl lg:text-6xl transition-colors duration-1400 text-foreground`}
           >
-            Everything pulling in the same direction.
+            {/* Roger, typed on the Figma page with the quotation marks (read Dec 22, 2026) */}
+            &ldquo;Let&apos;s get everything pulling in the same direction.&rdquo;
           </h2>
           <p
             ref={subheadRef}
