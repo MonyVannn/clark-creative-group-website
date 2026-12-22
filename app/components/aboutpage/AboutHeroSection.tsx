@@ -15,8 +15,12 @@ export default function AboutHeroSection() {
           <SquareSketch className="opacity-50 -rotate-12" />
         </div>
         <h1 className="font-clash-display self-center md:self-start text-center md:text-left text-balance text-[2.5rem] leading-[1.08] sm:text-5xl md:text-6xl xl:text-7xl font-semibold text-foreground max-w-3xl lg:max-w-4xl xl:max-w-5xl tracking-tight">
+          {/* One heading, two sentences: each starts on its own line at every width. */}
           <AnimatedCopy as="span" className="block">
-            We set out to build a life. The company came from that.
+            We set out to build a life.
+          </AnimatedCopy>{" "}
+          <AnimatedCopy as="span" className="block">
+            The company came from that.
           </AnimatedCopy>
         </h1>
 
