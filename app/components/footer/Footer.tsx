@@ -249,7 +249,7 @@ export default function Footer() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="group flex items-center gap-3 text-sm font-medium tracking-wide text-foreground transition-opacity hover:opacity-80 disabled:pointer-events-none disabled:opacity-50"
+                  className="group flex items-center gap-3 font-satoshi text-sm font-medium tracking-wide text-foreground transition-opacity hover:opacity-80 disabled:pointer-events-none disabled:opacity-50"
                 >
                   <span>{isSubmitting ? "Sending…" : "Let's Talk"}</span>
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border/60 transition-colors group-hover:border-foreground">

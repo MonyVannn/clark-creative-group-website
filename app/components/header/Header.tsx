@@ -45,14 +45,14 @@ function NavLink({
         className="h-[20px]"
       >
         <span
-          className={`flex h-[20px] items-center text-sm font-medium tracking-wide transition-colors duration-1400 ${
+          className={`font-satoshi flex h-[20px] items-center text-sm font-medium tracking-wide transition-colors duration-1400 ${
             active ? activeColor : inactiveColor
           }`}
         >
           {children}
         </span>
         <span
-          className={`flex h-[20px] items-center text-sm font-medium tracking-wide transition-colors duration-1400 ${activeColor}`}
+          className={`font-satoshi flex h-[20px] items-center text-sm font-medium tracking-wide transition-colors duration-1400 ${activeColor}`}
         >
           {children}
         </span>
@@ -127,7 +127,7 @@ export default function Header() {
               e.preventDefault();
               navigateTo("/contact");
             }}
-            className={`px-5 py-2.5 text-sm font-semibold tracking-wide transition-all duration-1400 hover:opacity-90 bg-accent text-accent-foreground`}
+            className={`font-satoshi px-5 py-2.5 text-sm font-semibold tracking-wide transition-all duration-1400 hover:opacity-90 bg-accent text-accent-foreground`}
           >
             CONTACT US
           </Link>

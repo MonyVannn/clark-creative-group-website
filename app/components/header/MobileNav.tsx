@@ -37,7 +37,7 @@ const LinksOverlay = ({
   };
 
   return (
-    <nav className="fixed right-4 top-4 z-40 h-[calc(100dvh-32px)] w-[calc(100%-32px)] overflow-hidden bg-background">
+    <nav className="fixed right-4 top-4 z-40 h-[calc(100dvh-32px)] w-[calc(100%-32px)] overflow-hidden bg-background shadow-[0_0_0_100vmax_var(--background)]">
       <Logo onNavigate={handleNavigate} />
       <LinksContainer onNavigate={handleNavigate} />
       <FooterCTAs onNavigate={handleNavigate} />
@@ -234,7 +234,7 @@ const FooterCTAs = ({ onNavigate }: { onNavigate: (href: string) => void }) => {
         }}
         exit={{ opacity: 0, y: 8 }}
         onClick={() => onNavigate("/contact")}
-        className="cursor-pointer absolute bottom-4 right-4 flex items-center gap-2 rounded-full bg-foreground px-5 py-3 text-lg uppercase text-accent-foreground transition-colors hover:bg-foreground/50 hover:text-accent-foreground md:px-6 md:text-2xl"
+        className="font-satoshi cursor-pointer absolute bottom-4 right-4 flex items-center gap-2 rounded-full bg-foreground px-5 py-3 text-lg uppercase text-accent-foreground transition-colors hover:bg-foreground/50 hover:text-accent-foreground md:px-6 md:text-2xl"
       >
         <span>contact us</span> <FiArrowRight />
       </motion.button>
