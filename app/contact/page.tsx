@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { SHARE_IMAGE } from "../lib/site";
 import Header from "../components/header/Header";
-import Line from "../components/ui/Line";
 import Footer from "../components/footer/Footer";
 import ContactHeroSection from "../components/contactpage/ContactHeroSection";
-import ContactFormsSection from "../components/contactpage/ContactFormsSection";
+import ContactSection from "../components/contactpage/ContactSection";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
@@ -26,10 +25,10 @@ export default function ContactPage() {
   return (
     <main className="min-h-screen">
       <Header />
-      <div className="relative min-h-screen overflow-x-hidden">
+      <div className="relative min-h-screen overflow-x-clip">
         <div className="relative z-10 px-6 md:px-12 lg:px-16">
           <ContactHeroSection />
-          <ContactFormsSection />
+          <ContactSection />
         </div>
       </div>
       <Footer />
