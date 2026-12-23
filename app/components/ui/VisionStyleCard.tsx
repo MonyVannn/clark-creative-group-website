@@ -7,12 +7,16 @@ export const VisionStyleCard = ({
   title2,
   description,
   src,
+  label,
   index = 0,
 }: {
   title: string;
   title2: string;
   description: string;
-  src: string;
+  /** Optional picture that shows faintly on hover. */
+  src?: string;
+  /** Optional small label above the title, such as "01". */
+  label?: string;
   index?: number;
 }) => {
   const hoverBg = "hover:bg-neutral-900";
@@ -26,9 +30,14 @@ export const VisionStyleCard = ({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.8, ease: "easeOut", delay: index * 0.15 }}
-      className={`group relative flex h-[400px] flex-col justify-between overflow-hidden p-6 transition-colors duration-1000 ${hoverBg} md:h-80 md:p-9`}
+      className={`group relative flex min-h-52 flex-col justify-between gap-10 overflow-hidden p-6 transition-colors duration-1000 ${hoverBg} md:min-h-80 md:p-9`}
     >
       <h2 className="text-3xl font-clash-display font-medium leading-tight z-10">
+        {label && (
+          <span className={`mb-3 block font-mono text-sm tracking-widest ${mutedText}`}>
+            {label}
+          </span>
+        )}
         <span
           className={`transition-colors duration-500 ${mutedText} ${hoverText}`}
         >
@@ -42,14 +51,16 @@ export const VisionStyleCard = ({
         {description}
       </div>
 
-      <div
-        className="absolute bottom-0 left-0 right-0 top-0 opacity-0 blur-sm grayscale transition-all group-hover:opacity-10 group-active:scale-105 group-active:opacity-30 group-active:blur-0 group-active:grayscale-0 z-0"
-        style={{
-          backgroundImage: `url(${src})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      />
+      {src && (
+        <div
+          className="absolute bottom-0 left-0 right-0 top-0 opacity-0 blur-sm grayscale transition-all group-hover:opacity-10 group-active:scale-105 group-active:opacity-30 group-active:blur-0 group-active:grayscale-0 z-0"
+          style={{
+            backgroundImage: `url(${src})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        />
+      )}
 
       <Corners />
     </motion.div>

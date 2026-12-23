@@ -92,10 +92,10 @@ export default function WholePictureSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full px-6 py-28 md:px-12 lg:px-16"
+      className="relative w-full px-6 py-16 md:px-12 md:py-28 lg:px-16"
     >
-      <SquareSketch className="absolute top-20 2xl:left-1/5 opacity-25 w-64 h-64 md:w-120 md:h-120 rotate-12" />
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-10 md:gap-12">
+      <SquareSketch className="absolute top-10 -right-10 opacity-20 w-56 h-56 md:top-20 md:right-6 md:w-96 md:h-96 xl:right-[8%] xl:w-120 xl:h-120 xl:opacity-25 rotate-12" />
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 md:gap-12">
         <div className="flex flex-col gap-4">
           <span
             ref={eyebrowRef}
@@ -105,21 +105,22 @@ export default function WholePictureSection() {
           </span>
           <h2
             ref={headlineRef}
-            className={`font-clash-display text-4xl font-semibold leading-tight md:text-5xl lg:text-6xl transition-colors duration-1400 text-foreground`}
+            className={`font-clash-display max-w-4xl text-4xl font-semibold leading-tight md:text-5xl lg:text-6xl transition-colors duration-1400 text-foreground`}
           >
-            A business that knows itself.
+            {/* Roger, typed on the Figma page with the quotation marks (read Dec 22, 2026) */}
+            &ldquo;Let&apos;s get everything pulling in the same direction.&rdquo;
           </h2>
           <p
             ref={subheadRef}
             className={`font-satoshi max-w-2xl text-base font-medium md:text-lg transition-colors duration-1400 text-muted-foreground`}
           >
-            Story, space, and system, woven into one thread.
+            Story, space and system, designed together.
           </p>
         </div>
 
         <div
           ref={bodyRef}
-          className={`font-satoshi flex flex-col gap-5 text-base leading-relaxed md:text-lg transition-colors duration-1400 text-muted-foreground`}
+          className={`font-satoshi flex max-w-4xl flex-col gap-5 text-base leading-relaxed md:text-lg transition-colors duration-1400 text-muted-foreground`}
         >
           <p>
             The three pillars work on their own. But when they&apos;re designed
@@ -143,7 +144,7 @@ export default function WholePictureSection() {
           </h3>
           <ul
             ref={listRef}
-            className={`font-satoshi flex flex-col gap-2 text-base leading-relaxed list-disc md:text-lg transition-colors duration-1400 text-muted-foreground`}
+            className={`font-satoshi flex max-w-4xl flex-col gap-2 text-base leading-relaxed list-disc md:text-lg transition-colors duration-1400 text-muted-foreground`}
           >
             {AUDIENCE.map((item) => (
               <li key={item} className="ml-5">

@@ -4,7 +4,8 @@ import Footer from "../components/footer/Footer";
 import PrivacyContent from "../components/privacypage/PrivacyContent";
 
 export const metadata: Metadata = {
-  title: "Privacy / Cookies Policy | Clark Creative Group",
+  alternates: { canonical: "/privacy" },
+  title: "Privacy / Cookies Policy",
   description:
     "Learn how Clark Creative Group handles website privacy, form submissions, and cookies.",
 };
@@ -14,7 +15,7 @@ export default function PrivacyPage() {
     <main className="min-h-screen">
       <Header />
       <div className="relative min-h-screen overflow-x-hidden">
-        <div className="relative z-10 px-8 md:px-6 lg:px-16">
+        <div className="relative z-10 px-6 md:px-12 lg:px-16">
           <PrivacyContent />
         </div>
       </div>

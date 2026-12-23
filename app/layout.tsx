@@ -6,7 +6,9 @@ import TransitionProvider from "./components/transitions/TransitionProvider";
 import LoadingScreen from "./components/LoadingScreen";
 import { PreloaderProvider } from "./components/PreloaderContext";
 import JsonLd from "./components/seo/JsonLd";
+import { SITE_URL } from "./lib/site";
 import "./globals.css";
+import "./components/v2/v2.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,14 +30,17 @@ const satoshi = localFont({
   variable: "--font-satoshi",
 });
 
+/** Runs before the page paints. Key name matches THEME_KEY in components/header/ThemeSwitch.tsx. */
+const THEME_BOOT = `(function(){var d=document.documentElement,t="dark";try{var q=new URLSearchParams(location.search).get("theme"),s=localStorage.getItem("clark-theme");if(q==="light"||q==="dark"){s=q;localStorage.setItem("clark-theme",q)}if(s==="light")t="light"}catch(e){}d.setAttribute("data-theme",t)})()`;
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://clarkcreativegroup.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Clark Creative Group",
     template: "%s | Clark Creative Group",
   },
   description:
-    "A creative advisory for founders. We design brands, build business systems, and connect the whole picture, Space, Story, System.",
+    "A creative advisory for founders. We design brands, build business systems, and connect the whole picture, Story, Space, System.",
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -56,7 +61,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Sets light or dark before the first paint (dark unless this device chose light, or the link says ?theme=light). */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${clashDisplay.variable} ${satoshi.variable} antialiased`}
       >

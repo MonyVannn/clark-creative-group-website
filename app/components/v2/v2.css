@@ -1,0 +1,214 @@
+/* Clark Creative Group · the December pieces: the cutaway cubes, the welcome screen, the tier chart and the case cards.
+   Everything except the cube itself is scoped under .ccg2, which also turns its box into a size container:
+   the pieces size themselves to the width they are given (cqi units and @container), not to the window.
+   The cube markup comes from scripts/build-cubes.py. Motion is added by components/v2/V2Motion.tsx. */
+
+.ccg2{--navy:var(--background);--snow:var(--foreground);--gold:var(--accent);
+ --cd:var(--font-clash-display),system-ui,sans-serif;--st:var(--font-satoshi),system-ui,sans-serif;
+ container-type:inline-size}
+
+/* ---------- the cube ---------- */
+.cube{--line:#f6f8ff;--hot:#ffc878;--ground:#040b22;--ghost:.16;--d:calc(var(--i,0) * 170ms);display:block;height:auto;overflow:visible;fill:none;
+ --oc:color-mix(in srgb,var(--hot) calc(var(--o,0) * 100%),var(--line));
+ stroke-width:calc(1.25 * 160 / var(--px,160) / var(--k,1));stroke-linejoin:round;stroke-linecap:round}
+.cube.trio{--k:.55}
+.cube.sm{--ghost:0}
+.cube .f{fill:var(--ground);stroke:var(--line)}
+.cube .f.top{fill:#0c1433}
+.cube .f.lft{fill:#081029}
+.cube .e{stroke:var(--line)}
+.cube .f.in{fill:color-mix(in srgb,#181a29 calc(var(--o,0) * 100%),#070d27);stroke-opacity:calc(var(--o,0) * .5);transition:fill .5s,stroke-opacity .5s}
+.cube .f.in.fl{fill:color-mix(in srgb,#2c2930 calc(var(--o,0) * 100%),#0d1432)}
+.cube .lid{transform:translateY(calc(var(--o,0) * -64px));opacity:calc(1 - var(--o,0) * .35);transition:transform .75s cubic-bezier(.2,.7,.15,1),opacity .5s}
+.cube .lid .f{fill-opacity:calc(1 - var(--ghost) + var(--o,0) * var(--ghost));stroke:color-mix(in srgb,var(--line) calc((.2 + var(--o,0) * .8) * 100%),#0a1230);transition:fill-opacity .5s,stroke .5s}
+.cube .o{stroke:var(--oc);stroke-opacity:calc(.72 + var(--o,0) * .28);stroke-width:calc((1.15 + var(--o,0) * .45) * 160 / var(--px,160) / var(--k,1));transition:stroke .5s,stroke-opacity .5s,stroke-width .5s,fill-opacity .5s}
+.cube.sm .o{stroke-width:calc((1.4 + var(--o,0) * .5) * 160 / var(--px,160) / var(--k,1))}
+.cube .o.solid{fill:var(--ground)}
+.cube .o.pg{fill:var(--ground)}
+.cube .o.fine,.cube .o.fine2{stroke-opacity:calc(.4 + var(--o,0) * .25);stroke-width:calc(.9 * 160 / var(--px,160) / var(--k,1))}
+.cube.sm .fine,.cube.sm .cov{display:none}
+.cube .n{transition:fill .5s,stroke .5s,opacity .5s;opacity:calc(.7 + var(--o,0) * .3)}
+.cube .n.dot{fill:var(--oc);stroke:none}
+.cube .n.ring{fill:var(--ground);stroke:var(--oc)}
+.cube .gd{stroke:var(--line);stroke-opacity:calc(var(--o,0) * .45);stroke-dasharray:2 3;transition:stroke-opacity .4s}
+.cube .sk{fill:var(--line);stroke:none;opacity:0}
+.opens.open,.opens:focus-visible{--o:1}
+@media (hover:hover){
+.opens:hover{--o:1}
+}
+@media (prefers-reduced-motion:reduce){
+.cube{--o:1}
+}
+@media (prefers-reduced-motion:no-preference){
+.cube.ent .f,.cube.ent .e{stroke-dasharray:1;stroke-dashoffset:1}
+.cube.ent:not(.go){opacity:0}
+.cube.ent .obj,.cube.ent .gd{opacity:0}
+.cube.ent.go .sk{transform-origin:0 0;animation:skin .55s cubic-bezier(.25,.7,.25,1) both,skout .9s ease forwards;
+  animation-delay:calc(var(--d) + var(--j) * 75ms),calc(var(--d) + 1.75s)}
+.cube.ent.go .f,.cube.ent.go .e{animation:draw 1s cubic-bezier(.3,.6,.2,1) both,fillin .9s ease backwards;animation-delay:calc(var(--d) + 1.3s),calc(var(--d) + 1.45s)}
+.cube.ent.go .obj{animation:fadein .6s ease both;animation-delay:calc(var(--d) + 2.2s)}
+}
+@keyframes skin{from{transform:scaleX(0);opacity:.92}to{transform:scaleX(1);opacity:.92}}
+@keyframes skout{to{opacity:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fillin{from{fill-opacity:0}}
+@keyframes fadein{from{opacity:0}}
+
+/* ---------- the welcome screen ---------- */
+.ccg2 .hello{font:500 clamp(62px,13.5cqi,176px)/.88 var(--cd);letter-spacing:-.025em;margin:0 0 .2em -.04em!important}
+.ccg2 .wline{font:400 clamp(17px,1.75cqi,22px)/1.5 var(--st);max-width:50ch;text-wrap:pretty;color:rgba(246,248,255,.84)}
+.ccg2 .wq{font:500 clamp(22px,2.5cqi,32px)/1.2 var(--cd);margin:clamp(44px,6.5cqi,92px) 0 18px!important}
+.ccg2 .doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:28px}
+.ccg2 .door{position:relative;display:block;padding:18px 0 6px;color:inherit;text-decoration:none;border-top:1px solid rgba(246,248,255,.16);outline:0}
+.ccg2 .door::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;transform-origin:left;
+ background:color-mix(in srgb,var(--gold) calc(var(--o,0) * 100%),var(--snow));opacity:calc(.4 + var(--o,0) * .6);transition:background .3s,opacity .3s}
+.ccg2 .door .cube{margin:4px 0 12px -22px}
+.ccg2 .dn{display:block;font:500 26px/1.1 var(--cd)}
+.ccg2 .dd{display:block;font:400 15px/1.45 var(--st);color:rgba(246,248,255,.8);margin-top:8px;min-height:4.4em;max-width:24ch;
+ opacity:var(--o,0);transform:translateY(calc((1 - var(--o,0)) * 4px));transition:opacity .35s,transform .35s}
+.ccg2 .wfoot{margin-top:clamp(20px,3cqi,40px)!important;font:400 15px/1.5 var(--st);color:rgba(246,248,255,.7)}
+.ccg2 .wfoot a{color:var(--snow);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+@media (hover:none){
+.ccg2 .dd{opacity:1;transform:none}
+}
+/* Dec 22: the quiet line over "Welcome.", a question on every door, and the walk into a cube */
+.ccg2 .wkick{font:500 13px/1.5 var(--st);letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--snow) 72%,transparent);margin:0 0 clamp(14px,2cqi,26px)!important}
+.ccg2 .da{display:block;font:400 16px/1.4 var(--st);margin-top:8px;max-width:22ch;min-height:2.8em;
+ color:color-mix(in srgb,var(--snow) calc(66% + var(--o,0) * 34%),transparent);transition:color .3s}
+.ccg2 .wsep{display:inline-block;width:1px;height:1.05em;margin:0 16px;vertical-align:-.16em;background:color-mix(in srgb,var(--snow) 30%,transparent)}
+.ccg2 .wfoot a.wsee::after{content:" \2193";color:var(--gold)}
+.ccg2.whero.going{z-index:80}
+.ccg2 .door.into{z-index:2}
+.ccg2 .door.into .cube{transform-origin:50% 60%;will-change:transform}
+.ccg2.going .wkick,.ccg2.going .hello,.ccg2.going .wq,.ccg2.going .wfoot,.ccg2.going .door:not(.into),.ccg2.going .door.into .dn,.ccg2.going .door.into .da,.ccg2.going .door.into::before{opacity:0;transition:opacity .28s}
+.ccg2 .wveil{position:fixed;inset:0;z-index:3;background:var(--background);opacity:0;pointer-events:none}
+.ccg2.going .wveil{opacity:1;transition:opacity 340ms ease 420ms}
+@media (prefers-reduced-motion:no-preference){
+.ccg2 .welcome.arm .door::before{transform:scaleX(0);transition:transform .9s cubic-bezier(.3,.6,.2,1) calc(var(--i,0) * 150ms),background .3s,opacity .3s}
+.ccg2 .welcome.arm.inview .door::before{transform:scaleX(1)}
+}
+
+/* ---------- the tier chart ---------- */
+.ccg2 .sh{font:500 clamp(30px,4cqi,54px)/1.05 var(--cd);letter-spacing:-.012em}
+.ccg2 .opt{font:400 clamp(18px,2cqi,22px)/1.4 var(--st);color:rgba(246,248,255,.86);margin-top:12px!important}
+.ccg2 .ruler{margin-top:30px;--info:200px;--gap:24px}
+.ccg2 .axis{margin-left:calc(var(--info) + var(--gap));position:relative;height:30px}
+.ccg2 .tk{position:absolute;left:0;right:0;bottom:0;height:10px;border-bottom:1px solid rgba(246,248,255,.6)}
+.ccg2 .tk i{position:absolute;bottom:0;width:1px;height:5px;background:rgba(246,248,255,.6)}
+.ccg2 .tk i.maj{height:10px}
+.ccg2 .lb span{position:absolute;top:0;transform:translateX(-50%);font:400 12px/1 var(--st);color:rgba(246,248,255,.6);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ccg2 .lb span:first-child{transform:none}
+.ccg2 .lb span:last-child{transform:translateX(-100%)}
+.ccg2 .tier{display:grid;grid-template-columns:var(--info) minmax(0,1fr);gap:var(--gap);align-items:start;border-bottom:1px solid rgba(246,248,255,.14)}
+.ccg2 .tier h3{font:500 clamp(24px,2.5cqi,30px)/1 var(--cd);padding-top:14px}
+.ccg2 .trk{position:relative;padding:16px 0 12px;background:repeating-linear-gradient(to right,rgba(246,248,255,.1) 0 1px,transparent 1px 25%);border-right:1px solid rgba(246,248,255,.1)}
+.ccg2 .bar{position:relative;height:14px}
+.ccg2 .bar span{position:absolute;top:0;height:14px}
+.ccg2 .bar .solid{left:0;background:var(--snow)}
+.ccg2 .bar .range{background:repeating-linear-gradient(135deg,var(--snow) 0 1.5px,transparent 1.5px 6px);border:1px solid var(--snow);border-left:0}
+.ccg2 .bar .more{right:0;top:7px;height:0;border-top:1px dashed var(--snow)}
+.ccg2 .bar .more::after{content:"";position:absolute;right:-1px;top:-5px;border-left:7px solid var(--snow);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.ccg2 .bar .days{height:auto;top:-2px;margin-left:10px;font:500 15px/18px var(--st);color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums;background:var(--navy);padding:0 6px 0 0}
+.ccg2 .bar .days.end{right:14px;top:-15px;margin:0;padding:0 0 0 8px;background:none;font-size:14px}
+.ccg2 .lead{list-style:none;margin:0;padding:7px 0 0}
+.ccg2 .lead li{position:relative;margin-left:var(--x);padding-left:17px;font:400 13px/20px var(--st);color:rgba(246,248,255,.8);white-space:nowrap}
+.ccg2 .lead li .ld{position:absolute;left:0;top:calc(-7px - var(--r) * 20px);height:calc(17px + var(--r) * 20px);width:12px;border-left:1px solid rgba(246,248,255,.5);border-bottom:1px solid rgba(246,248,255,.5)}
+.ccg2 .lead li.flip{margin-left:0;width:var(--x);padding:0 17px 0 0;text-align:right}
+.ccg2 .lead li.flip .ld{left:auto;right:0;border-left:0;border-right:1px solid rgba(246,248,255,.5)}
+.ccg2 .lead li b{font-weight:500;color:var(--snow);margin-right:8px;font-variant-numeric:tabular-nums}
+.ccg2 .tnote{font:400 13px/1.5 var(--st);color:rgba(246,248,255,.55);margin-top:14px!important;padding-left:calc(200px + 24px)}
+.ccg2 .tier h3{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.ccg2 .tq{--line:#f6f8ff;--hot:#ffc878;--ground:#040b22}
+.ccg2 .tq{display:block;height:auto;overflow:visible;flex:none}
+.ccg2 .tq polygon{fill:var(--ground);stroke:var(--line);stroke-width:1.1px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.ccg2 .tq path{fill:none;stroke:var(--line);stroke-opacity:.55;stroke-width:1px;vector-effect:non-scaling-stroke}
+.ccg2 .tq.ent g{opacity:0}
+.ccg2 .tq.ent.go g{animation:tqdrop .42s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--j) * 110ms + 120ms)}
+@keyframes tqdrop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@container (max-width:640px){
+.ccg2 .tier h3{flex-direction:row;align-items:center;gap:14px}
+}
+
+/* ---------- the case cards ---------- */
+.ccg2 .cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4cqi,56px);margin-top:36px}
+.ccg2 .case{border-top:1px solid rgba(246,248,255,.5);padding-top:20px;display:flex;flex-direction:column}
+.ccg2 .lg{height:72px;display:flex;align-items:center;margin-bottom:16px}
+.ccg2 .lg img{display:block}
+.ccg2 .case figure{margin:0 0 18px}
+.ccg2 .case figure img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border:1px solid rgba(246,248,255,.16)}
+.ccg2 .case figcaption{font:400 13px/1.45 var(--st);color:rgba(246,248,255,.62);margin-top:8px}
+.ccg2 .cl{font:400 13px/1.4 var(--st);color:rgba(246,248,255,.55);margin-bottom:2px!important}
+.ccg2 .case ul{list-style:none;margin:0 0 22px;padding:0}
+.ccg2 .case li{padding:9px 0;border-bottom:1px solid rgba(246,248,255,.14);font:400 16px/1.35 var(--st)}
+.ccg2 .rev{margin-top:auto;height:64px;border:1px dashed rgba(246,248,255,.35);display:grid;place-items:center}
+.ccg2 .rev span{font:400 13px var(--st);color:rgba(246,248,255,.5)}
+
+.ccg2 .case figure img{height:auto}
+.ccg2 .grp .pl{font:500 12px/1.4 var(--st);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 2px}
+.ccg2 .grp ul{margin:0 0 18px}
+.ccg2 .grp:last-of-type ul{margin-bottom:22px}
+
+/* ---------- the welcome: the quiet link under the sentence ---------- */
+.ccg2 .wsee{margin-top:14px!important;font:400 15px/1.5 var(--st)}
+.ccg2 .wsee a,.ccg2 .wfoot a{color:var(--snow);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.ccg2 .wsee a::after{content:" \2193";color:var(--gold)}
+
+.ccg2 .welcome .wq{margin-top:clamp(36px,4.5cqi,64px)!important}
+
+/* ---------- the pillar cards on Home: the cube in place of the old 3D sketch ---------- */
+.pillar-cube{all:unset;cursor:pointer;display:grid;place-items:center;width:100%;height:100%;box-sizing:border-box;padding-top:40px}
+.pillar-cube:focus-visible{outline:1px solid var(--accent);outline-offset:-6px}
+.pillar-cube .cube{width:min(230px,70%)!important}
+@media (min-width:1024px){.pillar-cube .cube{width:min(270px,78%)!important;--px:270!important}}
+
+/* ---------- the three cards on Services ---------- */
+.card-cube .cube{width:160px!important;--px:160!important}
+
+/* ---------- narrow widths ---------- */
+@container (max-width:720px){
+.ccg2 .doors{grid-template-columns:1fr}
+.ccg2 .door{display:grid;grid-template-columns:76px minmax(0,1fr);column-gap:14px;align-items:center;padding:12px 0}
+.ccg2 .door .cube{width:76px!important;--px:76!important;margin:0 0 0 -8px;grid-row:1 / span 2}
+.ccg2 .dn{font-size:22px;align-self:end}
+.ccg2 .dd{opacity:1;transform:none;min-height:0;margin-top:2px;align-self:start;max-width:none;font-size:14px}
+.ccg2 .da{min-height:0;margin-top:2px;align-self:start;max-width:none;font-size:15px}
+.ccg2 .wsep{display:block;width:0;height:6px;margin:0}
+.ccg2 .cases{grid-template-columns:1fr}
+}
+/* 940, not 860: at 1024 the chart now gets a wider box, and its longest note needs about 940 to stay inside the frame */
+@container (max-width:940px){
+.ccg2 .ruler{--info:0px;--gap:0px}
+.ccg2 .tier{grid-template-columns:1fr;gap:0}
+.ccg2 .tier h3{padding-top:16px}
+.ccg2 .trk{padding-top:12px}
+.ccg2 .lead li,.ccg2 .lead li.flip{margin-left:0;width:auto;white-space:normal;text-align:left;padding:0 0 0 17px}
+.ccg2 .lead li.flip .ld{left:0;right:auto;border-right:0;border-left:1px solid rgba(246,248,255,.5)}
+.ccg2 .lead li .ld{top:0;height:10px}
+.ccg2 .tnote{padding-left:0}
+.ccg2 .bar .days{font-size:13px;margin-left:6px}
+.ccg2 .bar .days.end{font-size:12.5px;right:10px;top:-19px}
+.ccg2 .tier:last-of-type .trk{padding-top:22px}
+}
+@media (prefers-reduced-motion:reduce){.cube *,.ccg2 .dd,.ccg2 .door::before{transition:none!important;animation:none!important}}
+
+/* Selected work (Dec 21): three quiet rows; the small cubes are open and gold for the pillars we did */
+.ccg2 .works{margin-top:40px;border-top:1px solid rgba(246,248,255,.5)}
+.ccg2 .work{display:grid;grid-template-columns:200px minmax(0,1fr) 230px;gap:clamp(24px,4cqi,56px);align-items:start;padding:34px 0;border-bottom:1px solid rgba(246,248,255,.16)}
+.ccg2 .wk-logo{height:56px;display:flex;align-items:center;margin-bottom:12px}
+.ccg2 .wk-logo img{display:block}
+.ccg2 .wk-id h3{font:500 22px/1.15 var(--cd);margin:0}
+.ccg2 .wk-with{font:400 13px/1.4 var(--st);color:rgba(246,248,255,.62);margin:6px 0 0}
+.ccg2 .wk-marks{list-style:none;display:flex;gap:22px;margin:0 0 16px;padding:18px 0 0}
+.ccg2 .wk-marks li{display:flex;flex-direction:column;align-items:center;gap:7px;font:500 11px/1 var(--st);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.ccg2 .wk-marks li.off{color:rgba(246,248,255,.38)}
+.ccg2 .wk-marks li.off .cube{opacity:.38}
+.ccg2 .wk-text{font:400 17px/1.6 var(--st);color:rgba(246,248,255,.86);margin:0;max-width:60ch}
+.ccg2 .wk-thumb{margin:6px 0 0}
+.ccg2 .wk-thumb img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border:1px solid rgba(246,248,255,.16)}
+@container (max-width:820px){
+ .ccg2 .work{grid-template-columns:1fr;gap:18px;padding:28px 0}
+ .ccg2 .wk-id{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+ .ccg2 .wk-logo{height:auto;margin:0;flex-basis:100%}
+ .ccg2 .wk-with{margin:0}
+ .ccg2 .wk-thumb{max-width:260px;margin:0}
+}

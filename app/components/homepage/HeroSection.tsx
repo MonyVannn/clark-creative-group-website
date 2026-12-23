@@ -60,31 +60,37 @@ export default function HeroSection() {
         <div className="absolute left-0 right-0 md:top-10 z-20 flex w-full flex-col px-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:px-12 xl:top-[clamp(2rem,6vh,6rem)] xl:gap-8 2xl:top-[clamp(6rem,12vh,12rem)] 2xl:gap-12">
           {/* Heading column */}
           <div className="md:min-w-0 md:flex-1">
-            <h1 className="font-clash-display hidden lg:block text-5xl font-semibold leading-[1.3] text-foreground lg:text-7xl xl:text-6xl 2xl:text-7xl">
-              <AnimatedCopy as="span" className="block">
-                Partners of founders
-              </AnimatedCopy>
-              <AnimatedCopy as="span" className="block">
-                building visions
-              </AnimatedCopy>
-              <AnimatedCopy as="span" className="block">
-                bigger than
-              </AnimatedCopy>
-              <AnimatedCopy as="span" className="block">
-                themselves.
-              </AnimatedCopy>
-            </h1>
-            {/* {Mobile & Tablet} */}
-            <h1 className="font-clash-display lg:hidden text-center md:text-left text-4xl font-semibold leading-[1.3] text-foreground md:text-7xl lg:text-8xl xl:text-7xl 2xl:text-8xl">
-              <AnimatedCopy as="span" className="block">
-                Partners of founders
-              </AnimatedCopy>
-              <AnimatedCopy as="span" className="block">
-                building visions
-              </AnimatedCopy>
-              <AnimatedCopy as="span" className="block">
-                bigger than themselves.
-              </AnimatedCopy>
+            {/* One h1 for the page. The two layouts inside differ only in line breaks. */}
+            <h1 className="font-clash-display font-semibold leading-[1.3] text-foreground">
+              <span className="hidden lg:block text-5xl lg:text-7xl xl:text-6xl 2xl:text-7xl">
+                <AnimatedCopy as="span" className="block">
+                  Partners of founders
+                </AnimatedCopy>
+                <AnimatedCopy as="span" className="block">
+                  building visions
+                </AnimatedCopy>
+                <AnimatedCopy as="span" className="block">
+                  bigger than
+                </AnimatedCopy>
+                <AnimatedCopy as="span" className="block">
+                  themselves.
+                </AnimatedCopy>
+              </span>
+              {/* Mobile & tablet. Hidden from screen readers so the heading is read once. */}
+              <span
+                aria-hidden="true"
+                className="block lg:hidden text-center md:text-left text-4xl md:text-7xl"
+              >
+                <AnimatedCopy as="span" className="block">
+                  Partners of founders
+                </AnimatedCopy>
+                <AnimatedCopy as="span" className="block">
+                  building visions
+                </AnimatedCopy>
+                <AnimatedCopy as="span" className="block">
+                  bigger than themselves.
+                </AnimatedCopy>
+              </span>
             </h1>
           </div>
 

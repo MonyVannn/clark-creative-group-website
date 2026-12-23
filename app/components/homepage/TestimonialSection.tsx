@@ -83,7 +83,7 @@ export default function TestimonialSection() {
           <br />
           <div>
             <SplitText
-              text="Here's what other subscribers had to say about Clark Creative Group."
+              text="Here's what clients have said about Clark Creative Group."
               tag="p"
               splitType="words"
               className="font-satoshi max-w-2xl text-base font-medium md:text-lg text-muted-foreground"

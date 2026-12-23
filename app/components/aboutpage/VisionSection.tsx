@@ -16,7 +16,7 @@ export default function VisionSection() {
     <section
       ref={sectionRef}
       data-color={theme.accentForeground}
-      className="relative py-32 max-w-7xl mx-auto lg:py-48 flex flex-col justify-center "
+      className="relative py-20 md:py-32 max-w-7xl mx-auto lg:py-40 flex flex-col justify-center "
     >
       <motion.div
         animate={{ y: [0, -20, 0] }}
@@ -29,14 +29,14 @@ export default function VisionSection() {
           splitType="words"
           textAlign="left"
           className={`font-clash-display text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight mb-6 ${textColor} ${transition}`}
-          text="What We Believe"
+          text="What we believe"
         />
         <SplitText
           tag="p"
           splitType="lines"
           textAlign="left"
           className={`font-satoshi text-lg md:text-xl leading-relaxed ${mutedTextColor} ${transition}`}
-          text="A set of internal laws for external results. We strip away the noise to focus on what actually moves the needle: environment, momentum, and the radical pursuit of clarity."
+          text="A few ideas that guide our work and the way we run our own businesses."
         />
       </div>
 
@@ -52,24 +52,24 @@ const GridCards = () => {
 
   return (
     <div
-      className={`w-full mt-16 px-4 md:px-0 transition-colors duration-1000 ${textColor}`}
+      className={`w-full mt-10 md:mt-16 transition-colors duration-1000 ${textColor}`}
     >
       <div
         className={`grid grid-cols-1 divide-y ${divideColor} border ${borderColor} md:grid-cols-2 md:divide-x md:divide-y-0 transition-colors duration-1000`}
       >
         <VisionStyleCard
           index={0}
-          title="You move faster when you know exactly"
-          title2=" where you are and where you're headed."
-          description="Clarity first. Then speed comes naturally."
-          src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2264&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+          label="01"
+          title="Clarity "
+          title2="comes first."
+          description="A good question early in a project can change the direction of everything that follows. We make room for those conversations."
         />
         <VisionStyleCard
           index={1}
-          title="Your environment shapes "
-          title2="your outcome."
-          description="We've seen it in architecture. We've lived it in business. The space around you is always shaping what's possible."
-          src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2264&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+          label="02"
+          title="Our environments "
+          title2="shape us."
+          description="The spaces we inhabit influence how we think, work, and relate to one another. That's something architecture taught us, and something we carry into every project."
         />
       </div>
       <div
@@ -77,17 +77,17 @@ const GridCards = () => {
       >
         <VisionStyleCard
           index={2}
-          title="Business and life can run on "
-          title2="the same frequency."
-          description="When they do, everything compounds. Your values reinforce your work. Your work feeds your life. We built Clark Creative Group as proof that this is real."
-          src="https://images.unsplash.com/photo-1574169208507-84376144848b?q=80&w=2379&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+          label="03"
+          title="Life is a blend, "
+          title2="not a balance."
+          description="We started this company because we wanted a say in how we spend our days, who we spend them with, and what we contribute through our work."
         />
         <VisionStyleCard
           index={3}
-          title="Use what"
-          title2=" you have."
-          description="Make the decision right instead of endlessly searching for the right decision. Start with what's in front of you."
-          src="https://images.unsplash.com/photo-1563089145-599997674d42?q=80&w=2370&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+          label="04"
+          title="Use what "
+          title2="you have."
+          description="An existing building, a trusted relationship, a tool that's already working. Some of the best decisions begin with recognizing the best value already in front of you."
         />
       </div>
     </div>

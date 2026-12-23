@@ -23,20 +23,20 @@ const teamMembers: {
   {
     id: "01",
     name: "Roger Clark",
-    position: "Award winning designer with a systems mind",
+    position: "Co-founder · Architecture & Systems",
     linkedin: "https://www.linkedin.com/in/roger-clark-30a2a0b0/",
-    bio1: "Roger is grounded, resourceful, systematic.",
-    bio2: "With past experience designing legacy residential compounds and wellness sanctuaries, Roger favors design that responds to its context and where every decision serves the whole.",
-    bio3: "A business needs to respond to its founder the same way. At CCG, he brings a design lens to the entire business to weave story, space, and system into one thread.",
+    bio1: "Roger is an architect licensed in Montana and Idaho. His work has ranged from private residences and wellness retreats to the software and operating systems behind growing businesses.",
+    bio2: "He's interested in how things fit together. How a building responds to its surroundings, how a business organizes its work, and how decisions made early on shape what becomes possible later.",
+    bio3: "At Clark Creative Group, Roger leads architectural design, technology, and systems development.",
   },
   {
     id: "02",
     name: "Hattie Clark",
-    position: "Story + Voice + Connection",
+    position: "Co-founder · Story & Partnerships",
     linkedin: "https://www.linkedin.com/in/hattie-clark-5a8161105/",
-    bio1: "She asks the questions most people don't, listens to the half-formed version of what you're trying to say, and hands it back in a way that actually lands. Clear. Honest. Usable.",
-    bio2: "Founders usually walk away from conversations with her with two things: clarity on their message, and a clearer sense of what to do next. She reflects the story back to you clearly and helps shape where it goes next. As a natural connector, she often knows exactly who or what could strengthen what you're building.",
-    bio3: "If you're interested in having Hattie host you on a podcast or lead an in-person brand experience, you can note that in the contact form.",
+    bio1: "Hattie has a way of listening to the half-formed version of an idea and handing it back in words that feel like your own.",
+    bio2: "Her work spans brand storytelling, interviews, creative partnerships, and in-person experiences. She's particularly interested in the conversations and relationships that give an idea somewhere to go.",
+    bio3: "At Clark Creative Group, Hattie leads storytelling, communications, and strategic partnerships.",
   },
 ];
 
@@ -52,9 +52,9 @@ export default function TeamSection() {
   return (
     <section
       id="team"
-      className={`relative w-full max-w-7xl mx-auto my-10 px-4 md:px-0 ${textColor} ${transition}`}
+      className={`relative w-full max-w-7xl mx-auto my-10 ${textColor} ${transition}`}
     >
-      <div className="pb-16 md:pb-24 max-w-3xl relative z-10">
+      <div className="pb-10 md:pb-16 max-w-3xl relative z-10">
         <SplitText
           tag="h2"
           splitType="words"
@@ -83,17 +83,16 @@ export default function TeamSection() {
               <div className="flex items-center gap-4">
                 <span className="text-xl font-medium">{member.id}</span>
               </div>
-              <button
-                className={`text-2xl hover:opacity-70 transition-opacity ${textColor} ${transition}`}
-              >
+              {/* A drawn mark, part of the card's frame. It was a button that did nothing. */}
+              <span aria-hidden="true" className={`text-2xl ${textColor} ${transition}`}>
                 ✕
-              </button>
+              </span>
             </div>
 
             <div className="flex flex-col md:flex-row">
               {/* Left: Profile Square */}
               <div
-                className={`w-full md:w-[35%] lg:w-[30%] p-10 aspect-square border-b md:border-b-0 md:border-r shrink-0 ${borderColor} ${transition}`}
+                className={`w-full md:w-[35%] lg:w-[30%] p-8 md:p-10 aspect-[4/3] md:aspect-square border-b md:border-b-0 md:border-r shrink-0 ${borderColor} ${transition}`}
               >
                 <div className="relative w-full h-full min-h-0 flex items-center justify-center">
                   <motion.div
@@ -130,7 +129,7 @@ export default function TeamSection() {
               </div>
 
               {/* Right: Bio Header */}
-              <div className="w-full md:w-[65%] lg:w-[70%] flex flex-col justify-between p-8 lg:p-12 relative min-h-75">
+              <div className="w-full md:w-[65%] lg:w-[70%] flex flex-col justify-between p-6 md:p-8 lg:p-12 relative overflow-hidden md:min-h-75">
                 <RectangleSketch className="absolute opacity-50 rotate-90 w-100 h-100 top-0 -left-32" />
 
                 <div className="flex flex-col items-start w-full">
@@ -138,14 +137,14 @@ export default function TeamSection() {
                     tag="h2"
                     splitType="chars"
                     textAlign="left"
-                    className="font-clash-display text-5xl md:text-6xl lg:text-7xl font-medium tracking-tight mb-4 lg:mb-6"
+                    className="font-clash-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium tracking-tight mb-4 lg:mb-6"
                     text={member.name}
                   />
                   <SplitText
-                    tag="h2"
+                    tag="p"
                     splitType="words"
                     textAlign="left"
-                    className="font-mono font-medium text-sm lg:text-xl uppercase tracking-[0.2em] opacity-80"
+                    className="font-mono font-medium text-xs sm:text-sm xl:text-lg uppercase tracking-[0.14em] sm:tracking-[0.2em] text-balance opacity-80"
                     text={member.position}
                   />
                 </div>
@@ -155,7 +154,7 @@ export default function TeamSection() {
                   href={member.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className={`mt-12 md:mt-0 md:absolute md:bottom-0 md:right-0 px-8 py-4 lg:px-12 lg:py-6 font-mono text-sm font-semibold tracking-widest uppercase inline-block ${btnBg} ${btnText} ${btnHover} ${transition}`}
+                  className={`mt-8 md:mt-0 md:absolute md:bottom-0 md:right-0 px-8 py-4 lg:px-12 lg:py-6 font-mono text-sm font-semibold tracking-widest uppercase inline-block ${btnBg} ${btnText} ${btnHover} ${transition}`}
                 >
                   LINKEDIN
                 </a>
@@ -164,10 +163,10 @@ export default function TeamSection() {
 
             {/* Details Component */}
             <div
-              className={`flex flex-col md:flex-row border-t p-8 lg:p-12 ${borderColor} ${transition}`}
+              className={`flex flex-col md:flex-row border-t ${borderColor} ${transition}`}
             >
               {/* L-Arrow Anchor */}
-              <div className="w-full md:w-[35%] lg:w-[30%] mb-8 md:mb-0 flex justify-start items-start pt-2">
+              <div className="w-full md:w-[35%] lg:w-[30%] shrink-0 flex justify-start items-start px-6 pt-8 md:p-8 lg:p-12">
                 <svg
                   width="60"
                   height="60"
@@ -192,7 +191,7 @@ export default function TeamSection() {
               </div>
 
               {/* Typography Block */}
-              <div className="w-full  md:w-[65%] lg:w-[70%] font-satoshi text-sm text-justify md:text-xl leading-9 tracking-[0.05em] space-y-8 pr-0 lg:pr-12 opacity-90">
+              <div className="w-full md:w-[65%] lg:w-[70%] p-6 md:p-8 lg:p-12 lg:pr-24 font-satoshi text-base leading-7 tracking-[0.02em] md:text-xl md:leading-9 md:tracking-[0.05em] space-y-6 md:space-y-8 opacity-90">
                 <CopyReveal
                   as="div"
                   blockColor={theme.copyRevealBlock}

@@ -16,7 +16,7 @@ export default function HowWeWorkSection() {
     <section
       ref={sectionRef}
       data-color={theme.accentForeground}
-      className="relative py-10 max-w-7xl mx-auto lg:py-18 flex flex-col justify-center"
+      className="relative pt-4 pb-20 max-w-7xl mx-auto md:pb-28 lg:pt-8 flex flex-col justify-center"
     >
       <motion.div
         animate={{ y: [0, -20, 0] }}
@@ -36,7 +36,7 @@ export default function HowWeWorkSection() {
           splitType="lines"
           textAlign="left"
           className={`font-satoshi text-lg md:text-xl leading-relaxed ${mutedTextColor} ${transition}`}
-          text="We're a small team of designers, developers, and strategists who are passionate about creating beautiful and functional websites."
+          text="We start by understanding what you're building, what already exists, and where you need help. From there, we agree on the scope of the work and who needs to be involved."
         />
       </div>
 
@@ -52,7 +52,7 @@ const GridCards = () => {
 
   return (
     <div
-      className={`w-full mt-16 px-4 md:px-0 transition-colors duration-1000 ${textColor}`}
+      className={`w-full mt-10 md:mt-16 transition-colors duration-1000 ${textColor}`}
     >
       <div
         className={`grid grid-cols-1 divide-y ${divideColor} border ${borderColor} md:grid-cols-3 md:divide-x md:divide-y-0 transition-colors duration-1000`}
@@ -68,7 +68,7 @@ const GridCards = () => {
           index={1}
           title="Build"
           title2=""
-          description="Three months. Deep work across brand, systems, and strategy. We build the infrastructure for your next stage of growth."
+          description="Thirty to sixty days. Deep work across brand, systems, and strategy. We build the infrastructure for your next stage of growth."
           src="https://images.unsplash.com/photo-1574169208507-84376144848b?q=80&w=2379&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
         />
         <VisionStyleCard

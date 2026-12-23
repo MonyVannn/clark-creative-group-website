@@ -64,7 +64,21 @@ export default function AnimatedCopy({
   );
 
   useEffect(() => {
+    // The split lines keep the line breaks they had when the page loaded. When the width changes
+    // (a window resize, a tablet turning), put the plain text back so it wraps by itself.
+    let lastWidth = window.innerWidth;
+    const onResize = () => {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      const split = splitRef.current;
+      if (!split) return;
+      if (split.words?.length) gsap.killTweensOf(split.words);
+      split.revert();
+      if (ref.current) ref.current.style.opacity = "1";
+    };
+    window.addEventListener("resize", onResize);
     return () => {
+      window.removeEventListener("resize", onResize);
       splitRef.current?.revert();
       splitRef.current = null;
     };

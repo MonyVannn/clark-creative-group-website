@@ -4,6 +4,7 @@ import { useState } from "react";
 import { FiArrowRight } from "react-icons/fi";
 import { usePageTransition } from "../transitions/TransitionProvider";
 import Link from "next/link";
+import { FORMS_API } from "@/app/lib/site";
 
 const navLinks = [
   { href: "/", label: "HOME" },
@@ -12,7 +13,13 @@ const navLinks = [
   { href: "/contact", label: "CONTACT" },
 ];
 
-const socialPlatforms = ["LinkedIn", "Instagram"];
+// Only profiles that exist. Add Instagram here once Clark Creative Group has one.
+const socialLinks = [
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/clarkcreative-group/",
+  },
+];
 
 export default function Footer() {
   const { navigateTo } = usePageTransition();
@@ -51,7 +58,7 @@ export default function Footer() {
 
     setIsSubmitting(true);
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(`${FORMS_API}/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -91,8 +98,8 @@ export default function Footer() {
   return (
     <footer className="relative bg-background text-foreground border-t border-border/30 overflow-hidden z-10">
       {/* Main Content */}
-      <div className="relative z-10 container-wide mx-auto px-6 py-16 lg:px-16">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+      <div className="relative z-10 px-6 py-16 md:px-12 lg:px-16">
+        <div className="mx-auto grid w-full max-w-7xl gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
           {/* Left Column - Contact & Connect */}
           <div className="flex flex-col gap-10 md:gap-12 md:flex-col lg:gap-12">
             <p className="font-clash-display text-4xl text-foreground font-semibold">
@@ -101,8 +108,8 @@ export default function Footer() {
             <p className="font-clash-display text-4xl text-foreground font-semibold -mt-10 md:-mt-14">
               GROUP
             </p>
-            <h3 className="font-satoshi w-2/3 -mt-5 md:-mt-10 text-muted-foreground">
-              We partner with a small number of founders at a time. Every
+            <h3 className="font-satoshi w-full max-w-md -mt-5 md:-mt-10 text-muted-foreground">
+              We take on a small number of projects at a time. Every
               engagement gets our full attention and our full creativity. If
               you&apos;re building something that doesn&apos;t fit neatly into
               one category, we might be your people.
@@ -131,13 +138,15 @@ export default function Footer() {
                   CONNECT
                 </h3>
                 <ul className="mt-2 space-y-1">
-                  {socialPlatforms.map((platform) => (
-                    <li key={platform}>
+                  {socialLinks.map(({ label, href }) => (
+                    <li key={label}>
                       <a
-                        href="#"
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="font-satoshi text-sm text-muted-foreground transition-colors hover:text-foreground"
                       >
-                        {platform}
+                        {label}
                       </a>
                     </li>
                   ))}
@@ -152,8 +161,8 @@ export default function Footer() {
               GET IN TOUCH
             </h3>
             <p className="mt-2 font-satoshi text-sm text-muted-foreground">
-              Thirty minutes. Your vision, your business, and where Space,
-              Story, or System creates the most momentum.
+              Thirty minutes. Your vision, your business, and where Story,
+              Space, or System creates the most momentum.
             </p>
             <form onSubmit={handleSubmit} className="mt-6 space-y-6">
               <div className="grid gap-6 sm:grid-cols-2">
@@ -240,7 +249,7 @@ export default function Footer() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="group flex items-center gap-3 text-sm font-medium tracking-wide text-foreground transition-opacity hover:opacity-80 disabled:pointer-events-none disabled:opacity-50"
+                  className="group flex items-center gap-3 font-satoshi text-sm font-medium tracking-wide text-foreground transition-opacity hover:opacity-80 disabled:pointer-events-none disabled:opacity-50"
                 >
                   <span>{isSubmitting ? "Sending…" : "Let's Talk"}</span>
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border/60 transition-colors group-hover:border-foreground">
@@ -255,7 +264,8 @@ export default function Footer() {
 
       {/* Utility Navigation Bar */}
       <div className="relative z-10 border-t border-border/20 bg-background">
-        <div className="container-wide mx-auto flex flex-col items-center justify-between gap-4 px-6 py-6 lg:flex-row lg:px-16">
+        <div className="px-6 py-6 md:px-12 lg:px-16">
+        <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-4 lg:flex-row">
           <a
             href="/privacy"
             onClick={(e) => {
@@ -286,17 +296,20 @@ export default function Footer() {
             Clark Creative Group
           </span>
         </div>
+        </div>
       </div>
 
       {/* Technical Fine Print */}
       <div className="relative z-10 border-t border-border/20">
-        <div className="container-wide mx-auto flex flex-col items-center justify-between gap-4 px-6 py-4 lg:flex-row lg:px-16">
+        <div className="px-6 py-4 md:px-12 lg:px-16">
+        <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-4 lg:flex-row">
           <p className="max-w-2xl text-center font-satoshi text-[10px] leading-relaxed text-muted-foreground lg:text-left">
-            Creators of Visionary Lives and Businesses
+            A design studio and advisory.
           </p>
           <p className="shrink-0 font-satoshi text-[10px] text-muted-foreground">
-            © 2025 Clark Creative Group
+            © {new Date().getFullYear()} Clark Creative Group
           </p>
+        </div>
         </div>
       </div>
     </footer>

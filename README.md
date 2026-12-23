@@ -1,6 +1,6 @@
 # Clark Creative Group — Website
 
-Marketing site for **Clark Creative Group (CCG)** — Next.js App Router, React 19, and Tailwind CSS v4. Production URL: [clarkcreativegroup.com](https://clarkcreativegroup.com).
+Marketing site for **Clark Creative Group (CCG)** — Next.js App Router, React 19, and Tailwind CSS v4. Production URL: [www.clarkcreative.group](https://www.clarkcreative.group).
 
 This README covers **how to run and configure the project**, **routes and APIs**, and **visual identity as implemented in code** (colors, typography, layout). Design values are taken from the repository, not from an external brand manual.
 

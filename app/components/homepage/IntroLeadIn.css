@@ -1,0 +1,74 @@
+/* Home · the lead-in under the welcome: loose pieces gather into three cubes, one line at a time.
+   Markup and scroll logic: IntroLeadIn.tsx. Colours come from the site tokens only.
+   Two states:
+   - plain (no script, or reduced motion): the cubes stand open, the lines read one under the other
+   - .is-live: the block pins for a little over one and a half screens of scroll and plays through three beats */
+
+.leadin{padding-block:clamp(4rem,9vw,7rem)}
+.leadin p{margin:0}
+.leadin .li-pin{display:flex;flex-direction:column;gap:clamp(1.5rem,3.5vw,2.75rem)}
+
+/* ---------- the words ---------- */
+.leadin .li-caps{display:contents}
+.leadin .li-cap[data-b="0"]{order:0}
+.leadin .li-stage{order:1}
+.leadin .li-cap[data-b="1"]{order:2}
+.leadin .li-cap[data-b="2"]{order:3}
+.leadin .li-big{font:500 clamp(1.625rem,3.1vw,2.6rem)/1.1 var(--font-clash-display),system-ui,sans-serif;letter-spacing:-.012em;
+  color:var(--foreground);max-width:34ch;text-wrap:balance}
+.leadin .li-big span{display:inline-block}
+.leadin .li-small{font:400 clamp(.95rem,1.25vw,1.125rem)/1.5 var(--font-satoshi),system-ui,sans-serif;color:var(--muted-foreground);
+  max-width:58ch;margin-top:.9rem;text-wrap:pretty}
+.leadin .li-rail{display:none}
+
+/* ---------- the picture ---------- */
+.leadin .li-stage{position:relative}
+.leadin .li-bits{display:none}
+.leadin .li-cubes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,3vw,2.5rem);align-content:center;height:100%}
+.leadin .li-fig{display:flex;flex-direction:column;align-items:center;text-align:center}
+/* the cube is drawn for 132px; --px keeps its line weight right when it is shown at another size */
+.leadin .li-fig .cube{--px:132!important;width:132px!important}
+@media (min-width:1024px){.leadin .li-fig .cube{--px:184!important;width:184px!important}}
+.leadin .li-name{font:500 clamp(1.25rem,1.9vw,1.625rem)/1.1 var(--font-clash-display),system-ui,sans-serif;color:var(--foreground);margin-top:.6rem}
+.leadin .li-line{font:400 clamp(.875rem,1.1vw,1rem)/1.45 var(--font-satoshi),system-ui,sans-serif;color:var(--muted-foreground);
+  max-width:24ch;margin-top:.4rem;text-wrap:balance}
+
+@media (max-width:639px){
+  .leadin .li-cubes{grid-template-columns:minmax(0,1fr);gap:.5rem;max-width:22rem}
+  .leadin .li-fig{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:1rem;align-items:center;text-align:left}
+  .leadin .li-fig .cube{grid-row:1 / span 2;--px:84!important;width:min(84px,10.5svh)!important}
+  .leadin .li-name{align-self:end;margin-top:0}
+  .leadin .li-line{align-self:start;max-width:none;margin-top:.25rem}
+}
+
+/* ---------- live: pinned, three beats ---------- */
+.leadin.is-live{padding-block:0}
+.leadin.is-live .li-track{height:265svh}
+.leadin.is-live .li-pin{position:sticky;top:0;height:100svh;gap:clamp(.75rem,2.2svh,1.5rem);
+  padding-top:5.5rem;padding-bottom:clamp(1.25rem,4svh,3rem)}
+.leadin.is-live .li-stage{order:0;flex:1 1 0;min-height:0}
+.leadin.is-live .li-bits{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.leadin.is-live .li-cubes{position:absolute;inset:0;margin-inline:auto;opacity:var(--c,0)}
+.leadin.is-live .li-name,
+.leadin.is-live .li-line{opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease;transition-delay:calc(var(--i,0) * 90ms + 120ms)}
+.leadin.is-live[data-beat="2"] .li-name,
+.leadin.is-live[data-beat="2"] .li-line{opacity:1;transform:none}
+.leadin.is-live .li-fig .cube .lid{transition-delay:calc(var(--i,0) * 90ms)}
+
+.leadin.is-live .li-caps{display:grid;order:1;align-items:start}
+.leadin.is-live .li-cap{grid-area:1 / 1;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}
+.leadin.is-live[data-beat="0"] .li-cap[data-b="0"],
+.leadin.is-live[data-beat="1"] .li-cap[data-b="1"],
+.leadin.is-live[data-beat="2"] .li-cap[data-b="2"]{opacity:1;transform:none;transition-delay:.12s}
+
+.leadin.is-live .li-rail{display:flex;order:2;gap:6px}
+.leadin .li-rail i{display:block;width:28px;height:2px;background:var(--foreground);opacity:.22;transition:opacity .3s,background-color .3s}
+.leadin[data-beat="0"] .li-rail i:nth-child(1),
+.leadin[data-beat="1"] .li-rail i:nth-child(2),
+.leadin[data-beat="2"] .li-rail i:nth-child(3){background:var(--accent);opacity:1}
+
+/* the loose pieces */
+.leadin .li-bit .li-l{fill:none;stroke:var(--foreground);stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.leadin .li-bit.hot .li-l{stroke:var(--accent)}
+.leadin .li-bit .li-h{fill:url(#li-hatch);stroke:none;opacity:calc(var(--h,1) * .85)}
+.leadin .li-bits pattern line{stroke:var(--foreground);stroke-width:.55}
