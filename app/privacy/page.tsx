@@ -5,7 +5,7 @@ import PrivacyContent from "../components/privacypage/PrivacyContent";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
-  title: "Privacy / Cookies Policy | Clark Creative Group",
+  title: "Privacy / Cookies Policy",
   description:
     "Learn how Clark Creative Group handles website privacy, form submissions, and cookies.",
 };

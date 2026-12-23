@@ -83,11 +83,10 @@ export default function TeamSection() {
               <div className="flex items-center gap-4">
                 <span className="text-xl font-medium">{member.id}</span>
               </div>
-              <button
-                className={`text-2xl hover:opacity-70 transition-opacity ${textColor} ${transition}`}
-              >
+              {/* A drawn mark, part of the card's frame. It was a button that did nothing. */}
+              <span aria-hidden="true" className={`text-2xl ${textColor} ${transition}`}>
                 ✕
-              </button>
+              </span>
             </div>
 
             <div className="flex flex-col md:flex-row">

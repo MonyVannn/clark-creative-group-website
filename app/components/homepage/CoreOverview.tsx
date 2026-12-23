@@ -147,7 +147,7 @@ export default function CoreOverview() {
                 <p
                   className={`font-satoshi text-left text-base font-bold md:text-lg transition-colors duration-1400 text-muted-foreground`}
                 >
-                  A space that knows what it's for.
+                  A space that knows what it&apos;s for.
                 </p>
                 <SplitText
                   text="Your environment shapes everything. The spaces surrounding your business, physical, digital, and experiential, all influence how people perceive your brand, trust your work, and engage with what you offer. We help bring intentionality to those environments so they reflect the level of what you're building."
@@ -230,7 +230,7 @@ export default function CoreOverview() {
                 <p
                   className={`font-satoshi text-left text-base font-bold md:text-lg transition-colors duration-1400 text-muted-foreground`}
                 >
-                  A brand that knows what it is, and what it isn't.
+                  A brand that knows what it is, and what it isn&apos;t.
                 </p>
                 <SplitText
                   text="The story you tell about your business is the business. If your message is unclear, your value gets missed. We help founders articulate what they do, why it matters, and how to communicate it in a way that builds trust. From brand positioning to investor-facing narrative, we shape the story that helps your business resonate."
